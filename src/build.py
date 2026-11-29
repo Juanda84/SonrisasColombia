@@ -186,8 +186,14 @@ def render_hero(d, lang):
 </section>'''
 
 
+def render_case(c, sizes, *, klass='case'):
+    pic = picture(f'/assets/{c["img"]}', c['alt'], sizes, widths=[480, 857], w=857, h=684)
+    return f'<figure class="{klass}">{pic}<figcaption>{e(c["caption"])}</figcaption></figure>'
+
+
 def render_results(d, lang):
-    slots = ''.join(ph(s, 'media') for s in d['caseSlots'])
+    featured, *rest = d['cases']
+    grid = ''.join(render_case(c, '(max-width: 760px) 82vw, (max-width: 1080px) 44vw, 480px') for c in rest)
     return f'''
 <section class="sec sec--ivory" id="resultados" aria-labelledby="results-title">
   <div class="wrap results">
@@ -198,11 +204,11 @@ def render_results(d, lang):
     </div>
     <div class="results__visual" data-reveal>
       <p class="frame__label">{e(d['resultsExample'])}</p>
-      {render_comparison('gallery', lang, d['resultsExample'])}
+      {render_case(featured, '(max-width: 1080px) 92vw, 640px', klass='case case--featured')}
     </div>
   </div>
   <div class="wrap results__cases">
-    <div class="results__pair">{slots}</div>
+    <div class="results__pair">{grid}</div>
     {ph(d['caseVideo'], 'video')}
   </div>
 </section>'''
