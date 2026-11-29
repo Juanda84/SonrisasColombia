@@ -1,4 +1,5 @@
 """Comprobaciones de integridad del sitio generado (todas las páginas)."""
+import hashlib
 import json
 import re
 from html.parser import HTMLParser
@@ -6,6 +7,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
+ASSET_HASHES = {}
+
+
+def asset_hash(rel):
+    if rel not in ASSET_HASHES:
+        file = SITE / rel.lstrip('/')
+        assert file.is_file(), 'Falta el recurso ' + rel
+        raw = file.read_bytes()
+        if file.suffix.lower() in {'.css', '.js', '.svg'}:
+            raw = raw.replace(b'\r\n', b'\n')
+        ASSET_HASHES[rel] = hashlib.md5(raw).hexdigest()[:10]
+    return ASSET_HASHES[rel]
 
 
 class Page(HTMLParser):
@@ -63,7 +76,9 @@ pages = sorted(SITE.rglob('index.html'))
 assert len(pages) >= 13, 'Faltan páginas'
 titles = {}
 for file in pages:
-    route = str(file.relative_to(SITE))
+    # Las rutas generadas son URL, no rutas del sistema operativo. Usar POSIX
+    # evita que Windows produzca ``es\index.html`` y rompa estas comprobaciones.
+    route = file.relative_to(SITE).as_posix()
     html = file.read_text(encoding='utf-8')
     page = Page()
     page.feed(html)
@@ -75,6 +90,10 @@ for file in pages:
     assert page.meta.get('og:image', '').split('?')[0].endswith('og-image.jpg'), route
     assert page.ld and '@graph' in page.ld[0], route + ': faltan datos estructurados'
     assert re.search(r'/assets/site\.css\?v=[0-9a-f]{10}', html) and re.search(r'/assets/site\.js\?v=[0-9a-f]{10}', html), route + ': CSS/JS sin versión (caché)'
+    for asset, version in re.findall(r'(/assets/[A-Za-z0-9_./-]+\.(?:css|js|webp|avif|jpg|png|svg|woff2))\?v=([0-9a-f]{10})', html):
+        assert version == asset_hash(asset), route + ': huella incorrecta para ' + asset
+    if 'class="ph ' in html:
+        assert page.meta.get('robots') == 'noindex,nofollow', route + ': página con contenido pendiente indexable'
     types = {n['@type'] for n in page.ld[0]['@graph']}
     assert {'Dentist', 'WebSite', 'WebPage', 'FAQPage'} <= types, f'{route}: {types}'
     assert 'data-calc' in html or 'carillas-' in route or 'veneers-' in route, route
@@ -86,7 +105,7 @@ for file in pages:
             target = ref.split('#')[0].split('?')[0]
             ok = (SITE / target.lstrip('/')).exists() if not target.endswith('/') else (SITE / target.lstrip('/') / 'index.html').exists()
             assert ok, route + ': enlace roto ' + ref
-    if not route.startswith('es/'):
+    if route != 'es/index.html':
         assert page.title not in titles, f'{route}: título repetido con {titles.get(page.title)}'
         titles[page.title] = route
     print(f'{route}: OK — {len(page.title)} car. título, {len(page.meta["description"])} car. descripción, pendientes: {html.count(chr(39)+"ph ") + html.count(chr(34)+"ph ")}')

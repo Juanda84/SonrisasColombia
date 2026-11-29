@@ -6,6 +6,7 @@ portada, tratamientos, calculadora, tabla comparativa y preguntas frecuentes.
 Contenido pendiente: cualquier texto que empiece por "Aquí pones:" se muestra en
 el sitio como un recuadro punteado para que sepas qué reemplazar.
 """
+import hashlib
 import json
 import math
 import os
@@ -843,9 +844,6 @@ def write_page(lang, d, P, path, title, description, sections, graph, alts, *, p
     return html
 
 
-import hashlib
-import re
-
 _HASHES = {}
 
 
@@ -853,7 +851,15 @@ def asset_version(rel):
     """Huella corta del contenido de un archivo de /assets/ (cambia solo si el archivo cambia)."""
     if rel not in _HASHES:
         f = SITE / rel.lstrip('/')
-        _HASHES[rel] = hashlib.md5(f.read_bytes()).hexdigest()[:10] if f.is_file() else ''
+        if f.is_file():
+            raw = f.read_bytes()
+            # Git puede materializar archivos de texto con CRLF en Windows y LF
+            # en Linux. La huella representa el contenido, no ese detalle local.
+            if f.suffix.lower() in {'.css', '.js', '.svg'}:
+                raw = raw.replace(b'\r\n', b'\n')
+            _HASHES[rel] = hashlib.md5(raw).hexdigest()[:10]
+        else:
+            _HASHES[rel] = ''
     return _HASHES[rel]
 
 
@@ -870,7 +876,8 @@ def bust_cache(html):
 config = {'whatsapp': whatsapp, 'siteUrl': url, 'ga4': os.getenv('PUBLIC_GA4_ID', ''),
           'metaPixel': os.getenv('PUBLIC_META_PIXEL_ID', ''), 'gtm': os.getenv('PUBLIC_GTM_ID', ''),
           'trackingEnabled': False}
-(SITE / 'assets/config.js').write_text('window.SONRISAS = ' + json.dumps(config) + ';\n', encoding='utf-8')
+(SITE / 'assets/config.js').write_text(
+    'window.SONRISAS = ' + json.dumps(config) + ';\n', encoding='utf-8')
 
 SITEMAP = []  # (path, alts)
 
@@ -946,9 +953,13 @@ sm.append('</urlset>')
 (SITE / 'sitemap.xml').write_text('\n'.join(sm), encoding='utf-8')
 
 es, en, Pes, Pen = CONTENT['es'], CONTENT['en'], PAGES['es'], PAGES['en']
+city_list_es = [c['name'] for c in es['cities']]
+city_list_en = [c['name'] for c in en['cities']]
+city_names_es = ', '.join(city_list_es[:-1]) + ' y ' + city_list_es[-1]
+city_names_en = ', '.join(city_list_en[:-1]) + ', and ' + city_list_en[-1]
 llms = f"""# Sonrisas Colombia
 
-> Diseño de sonrisa (carillas en resina y porcelana, y ortodoncia) en Bogotá, Medellín, Cali y Pereira, Colombia, para pacientes que viajan desde Puerto Rico y Estados Unidos. Valoración virtual gratis por WhatsApp. / Smile design (composite and porcelain veneers, orthodontics) in Bogotá, Medellín, Cali and Pereira, Colombia, for patients traveling from Puerto Rico and the U.S. Free virtual consultation on WhatsApp.
+> Diseño de sonrisa (carillas en resina y porcelana, y ortodoncia) en {city_names_es}, Colombia, para pacientes que viajan desde Puerto Rico y Estados Unidos. Valoración virtual gratis por WhatsApp. / Smile design (composite and porcelain veneers, orthodontics) in {city_names_en}, Colombia, for patients traveling from Puerto Rico and the U.S. Free virtual consultation on WhatsApp.
 
 ## Datos clave / Key facts
 

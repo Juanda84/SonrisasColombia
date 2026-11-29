@@ -24,7 +24,7 @@ Confirma también los días de referencia en Colombia (hoy: resina 3–5 días, 
 |---|---|---|
 | Resultados | Foto real ANTES de un paciente, con autorización firmada | Horizontal 4:3, 1600×1200, mismo encuadre que el DESPUÉS |
 | Resultados | Foto real DESPUÉS del mismo paciente, misma luz y ángulo | Horizontal 4:3, 1600×1200 |
-| Ciudades (opcional) | Fotos reales de las 4 sedes (hoy se ven fotos de cada ciudad) | Horizontal, 1600×1000 |
+| Ciudades (opcional) | Fotos reales de las 5 sedes (hoy se ven fotos de cada ciudad) | Horizontal, 1600×1000 |
 | Doctoras | Foto profesional de la Dra. Vanessa Pulgarin, mismo estilo que las de Katherine | Vertical 3:4, 1200×1600 |
 
 - Navidad en Armenia: no hay fotos libres del alumbrado de Armenia. Por ahora se muestran fotos del Quindío (faroles de Quimbaya, la plaza de Salento y faroles de la Noche de Velitas). Si tienes fotos propias del alumbrado de Armenia, cámbialas por `site/assets/xmas-armenia-*`.
@@ -38,7 +38,7 @@ Confirma también los días de referencia en Colombia (hoy: resina 3–5 días, 
 
 ## 4. Textos y datos
 
-- **Direcciones de las 4 sedes** (Bogotá, Medellín, Cali, Pereira).
+- **Direcciones de las 5 sedes** (Bogotá, Medellín, Cali, Pereira y Armenia).
 - **Credenciales de cada doctora:** universidad, especialización, años de experiencia y número de registro ReTHUS.
 - **3 reseñas reales** (idealmente de Google): texto, nombre o iniciales y ciudad. Y la calificación promedio con el enlace al perfil.
 - **¿Ofrecen traslado desde el aeropuerto?** Sí o no, y en qué ciudades.
