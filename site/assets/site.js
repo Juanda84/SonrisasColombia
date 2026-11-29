@@ -81,6 +81,21 @@
   const fab = document.querySelector('.fab');
   const mbar = document.querySelector('.mbar');
   const closing = document.getElementById('contacto');
+  const depthTargets = !reduced && matchMedia('(min-width: 900px)').matches
+    ? [...document.querySelectorAll('.hero__visual, .team__mosaic')]
+    : [];
+  depthTargets.forEach(el => el.setAttribute('data-depth', ''));
+
+  function updateDepth() {
+    depthTargets.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom < -100 || rect.top > innerHeight + 100) return;
+      const offset = (innerHeight * .5 - (rect.top + rect.height * .5)) / innerHeight;
+      const limit = el.matches('.hero__visual') ? 14 : 8;
+      const y = Math.max(-limit, Math.min(limit, offset * limit * 2));
+      el.style.translate = `0 ${y.toFixed(2)}px`;
+    });
+  }
   let ticking = false;
   function onScroll() {
     ticking = false;
@@ -89,6 +104,7 @@
     const nearEnd = closing && closing.getBoundingClientRect().top < innerHeight * .6;
     mbar?.classList.toggle('is-visible', y > innerHeight * .7 && !nearEnd);
     fab?.classList.toggle('is-hidden', y < innerHeight * .5 || nearEnd);
+    updateDepth();
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();

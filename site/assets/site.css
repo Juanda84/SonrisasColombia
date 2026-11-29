@@ -22,6 +22,7 @@
   --serif: "Bodoni", "Bodoni Moda", Didot, Georgia, serif;
   --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
   --ease-io: cubic-bezier(.65, 0, .35, 1);
   --hdr: 84px;
 }
@@ -205,6 +206,10 @@ h3 { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; }
 .treat[hidden] { display: none; }
 .js .treat:not([hidden]) { animation: panelIn .6s var(--ease); }
 @keyframes panelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.js-motion .treat:not([hidden]) .treat__img { animation: treatImageIn .78s var(--ease-out) both; }
+.js-motion .treat:not([hidden]) .treat__copy { animation: treatCopyIn .58s var(--ease-out) .08s both; }
+@keyframes treatImageIn { from { opacity: .4; transform: scale(1.035); clip-path: inset(0 8% 0 0); } to { opacity: 1; transform: none; clip-path: inset(0); } }
+@keyframes treatCopyIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .treat__img { position: relative; min-height: 100%; }
 .treat__img img { width: 100%; height: 100%; object-fit: cover; }
 .treat__copy { display: grid; gap: 16px; align-content: center; justify-items: start; padding: clamp(28px, 4vw, 56px); }
@@ -405,9 +410,56 @@ details[open] > summary .plus::after { transform: translate(-50%, -50%) rotate(0
 .dlg .btn { margin-top: 10px; }
 .dlg__x { position: absolute; top: 12px; right: 14px; width: 40px; height: 40px; font-size: 26px; }
 
-/* aparición al hacer scroll (sutil, solo bloques marcados) */
-.js-motion [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+/* aparición editorial al hacer scroll */
+.js-motion [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .72s var(--ease-out), transform .72s var(--ease-out); }
 .js-motion [data-reveal].is-in { opacity: 1; transform: none; }
+.js-motion :is(.sec__head, .results__title, .closing__head, .xmas__copy)[data-reveal] h2 {
+  clip-path: inset(0 0 100% 0); transform: translateY(22px);
+  transition: clip-path .85s var(--ease-out), transform .85s var(--ease-out);
+}
+.js-motion :is(.sec__head, .results__title, .closing__head, .xmas__copy)[data-reveal].is-in h2 { clip-path: inset(0); transform: none; }
+
+/* las fotografías se descubren, en vez de aparecer completas de golpe */
+.js-motion .case[data-reveal] picture,
+.js-motion .place[data-reveal] figure,
+.js-motion .team__card[data-reveal] .team__ph,
+.js-motion .xgal[data-reveal] .xgal__img {
+  clip-path: inset(0 0 12% 0 round 18px); opacity: .35;
+  transition: clip-path .9s var(--ease-out), opacity .65s var(--ease-out);
+}
+.js-motion .case[data-reveal] img,
+.js-motion .place[data-reveal] .place__img img,
+.js-motion .team__card[data-reveal] .team__ph img,
+.js-motion .xgal[data-reveal] .xgal__img img { transform: scale(1.055); transition: transform 1.15s var(--ease-out), filter .6s; }
+.js-motion .case[data-reveal].is-in picture,
+.js-motion .place[data-reveal].is-in figure,
+.js-motion .team__card[data-reveal].is-in .team__ph,
+.js-motion .xgal[data-reveal].is-in .xgal__img { clip-path: inset(0 round 18px); opacity: 1; }
+.js-motion .case[data-reveal].is-in img,
+.js-motion .place[data-reveal].is-in .place__img img,
+.js-motion .team__card[data-reveal].is-in .team__ph img,
+.js-motion .xgal[data-reveal].is-in .xgal__img img { transform: none; }
+
+/* secuencias breves dentro de grupos; ninguna bloquea la interacción */
+.js-motion :is(.includes__list, .xmas__list)[data-reveal] > li,
+.js-motion .xgal[data-reveal] .xgal__item { opacity: 0; transform: translateY(16px); transition: opacity .55s var(--ease-out), transform .55s var(--ease-out); }
+.js-motion :is(.includes__list, .xmas__list)[data-reveal].is-in > li,
+.js-motion .xgal[data-reveal].is-in .xgal__item { opacity: 1; transform: none; }
+.js-motion :is(.includes__list, .xmas__list)[data-reveal] > li:nth-child(2),
+.js-motion .xgal[data-reveal] .xgal__item:nth-child(2) { transition-delay: .06s; }
+.js-motion :is(.includes__list, .xmas__list)[data-reveal] > li:nth-child(3),
+.js-motion .xgal[data-reveal] .xgal__item:nth-child(3) { transition-delay: .12s; }
+.js-motion :is(.includes__list, .xmas__list)[data-reveal] > li:nth-child(4) { transition-delay: .17s; }
+.js-motion :is(.includes__list, .xmas__list)[data-reveal] > li:nth-child(5) { transition-delay: .21s; }
+.js-motion .team__card[data-reveal] .team__ph:nth-child(2) { transition-delay: .07s; }
+.js-motion .team__card[data-reveal] .team__ph:nth-child(3) { transition-delay: .14s; }
+.js-motion .case[data-reveal]:nth-child(2) { transition-delay: .05s; }
+.js-motion .case[data-reveal]:nth-child(3) { transition-delay: .1s; }
+.js-motion .case[data-reveal]:nth-child(4) { transition-delay: .15s; }
+.js-motion .case[data-reveal]:nth-child(5) { transition-delay: .2s; }
+
+/* profundidad muy leve en escritorio; JS actualiza la propiedad individual translate */
+.js-motion [data-depth] { will-change: translate; }
 .js-motion .steps__list li[data-reveal]:nth-child(2) { transition-delay: .1s; }
 .js-motion .steps__list li[data-reveal]:nth-child(3) { transition-delay: .2s; }
 .js-motion .steps__list li[data-reveal]:nth-child(4) { transition-delay: .3s; }
@@ -724,6 +776,8 @@ details[open] > summary .plus::after { transform: translate(-50%, -50%) rotate(0
 .xmas-picker__panel span[aria-current] { color: var(--gold-hi); background: rgba(212, 180, 131, .12); }
 .xmas-picker__panel small { color: #b9ad9a; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
 .xmas--home .xmas-picker__panel { position: static; width: 100%; margin-top: 10px; }
+.js-motion .xmas-picker[open] .xmas-picker__panel { transform-origin: top left; animation: pickerIn 180ms var(--ease-out) both; }
+@keyframes pickerIn { from { opacity: 0; transform: translateY(-5px) scale(.97); } to { opacity: 1; transform: none; } }
 .xmas__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .xmas__list li { padding: clamp(24px, 3vw, 36px); border: 1px solid var(--line-d); border-radius: 22px; background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .01)); }
 .xmas__list h3 { margin-bottom: 8px; }
@@ -759,3 +813,10 @@ details[open] > summary .plus::after { transform: translate(-50%, -50%) rotate(0
 @media (max-width: 1080px) { .xmas__in, .xmas--home .xmas__in { grid-template-columns: minmax(0, 1fr); } .xmas--home .xmas__in { gap: 28px; } }
 @media (max-width: 760px) { .xmas__list { grid-template-columns: minmax(0, 1fr); } .xmas__actions, .xmas__actions .btn, .xmas-picker { width: 100%; } .xmas__actions .btn { white-space: normal; } .xmas-picker__panel { position: static; width: 100%; margin-top: 10px; } .xmas__switcher { margin: -8px 0 28px; } }
 @media (prefers-reduced-motion: reduce) { .xmas__lights i { animation: none; opacity: .5; } }
+
+@media (hover: hover) and (pointer: fine) {
+  .js-motion .case[data-reveal].is-in:hover img { transform: scale(1.025); }
+  .js-motion .place[data-reveal].is-in figure:hover .place__img img { transform: scale(1.045); }
+  .js-motion .team__card[data-reveal].is-in:hover .team__ph img { transform: scale(1.025); }
+  .js-motion .xgal[data-reveal].is-in .xgal__item:hover .xgal__img img { transform: scale(1.04); filter: saturate(1.2) brightness(1.05); }
+}
