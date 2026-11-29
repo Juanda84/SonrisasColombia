@@ -28,7 +28,7 @@ Luego abre http://127.0.0.1:8765/ (español) o http://127.0.0.1:8765/en/ (inglé
 ## Secciones
 
 1. Portada con precio "desde", comparador antes/después con barrido animado y las 4 ciudades.
-2. Resultados: segundo comparador y espacios para casos reales y un video testimonial.
+2. Resultados: 5 casos reales de antes y después (uno destacado y cuatro en cuadrícula, que en móvil se desliza de lado) y un espacio para un video testimonial.
 3. Tratamientos: resina, porcelana y ortodoncia, con precio, días de referencia y botón de WhatsApp que indica el tratamiento.
 4. Calculadora "¿Cuánto te ahorras?": cotización estilo recibo que se envía por WhatsApp con material, cantidad, país y ciudad.
 5. Qué incluye el plan.
@@ -77,7 +77,8 @@ Cada referencia a `/assets/...` sale en el HTML con una huella de su contenido (
 
 ## Imágenes
 
-- `smile-example-*`: sonrisas sintéticas (generadas) para los comparadores. Reemplazarlas por casos reales autorizados.
+- `smile-example-hero-*`: sonrisas sintéticas (generadas) para el comparador de la portada. Reemplazarlas por fotos reales separadas de antes y después, con el mismo encuadre.
+- `case-real-1` a `case-real-5`: casos reales de antes y después (composición con marco dorado), recortados al borde del marco y con las esquinas transparentes, en 480 px y 857 px (AVIF y WebP). El orden, los textos alternativos y los pies de foto están en `cases` de `src/content.json`; el primero de la lista es el destacado.
 - `studio-*`: fotografía editorial generada de materiales (resina, porcelana, alineador).
 - `destination-medellin-*` y `destination-cocora-*`: Medellín y el Valle del Cocora (para Pereira), generadas.
 - `destination-bogota-*` y `destination-cali-*`: fotos de Unsplash (licencia libre, uso comercial permitido). Bogotá: Random Institute. Cali, iglesia La Ermita: Juan Manuel Gonzalez Restrepo.

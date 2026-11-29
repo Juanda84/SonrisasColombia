@@ -22,12 +22,14 @@ Confirma también los días de referencia en Colombia (hoy: resina 3–5 días, 
 
 | Dónde | Qué necesitas | Formato sugerido |
 |---|---|---|
-| Resultados | Foto real ANTES de un paciente, con autorización firmada | Horizontal 4:3, 1600×1200, mismo encuadre que el DESPUÉS |
-| Resultados | Foto real DESPUÉS del mismo paciente, misma luz y ángulo | Horizontal 4:3, 1600×1200 |
+| Portada (comparador deslizable) | Fotos ANTES y DESPUÉS separadas de un paciente real, sin etiquetas ni marco, con el mismo encuadre, ángulo y luz. Hoy se ven sonrisas sintéticas | Horizontal 4:3, 1600×1200 cada una |
+| Resultados (opcional) | Las 5 composiciones de casos reales en mayor resolución. Las actuales miden 861×687 y en pantallas retina se ven un poco suaves | Mismo diseño, 1720×1374 o más |
 | Ciudades (opcional) | Fotos reales de las 4 sedes (hoy se ven fotos de cada ciudad) | Horizontal, 1600×1000 |
 | Doctoras | Foto profesional de la Dra. Vanessa Pulgarin, mismo estilo que las de Katherine | Vertical 3:4, 1200×1600 |
 
 - Navidad en Armenia: no hay fotos libres del alumbrado de Armenia. Por ahora se muestran fotos del Quindío (faroles de Quimbaya, la plaza de Salento y faroles de la Noche de Velitas). Si tienes fotos propias del alumbrado de Armenia, cámbialas por `site/assets/xmas-armenia-*`.
+
+- Casos reales (sección Resultados): confirma que los 5 pacientes firmaron autorización para publicar sus fotos, y dime el tratamiento de cada uno (material y número de dientes) para completar los pies de foto. Hoy dicen solo "Diseño de sonrisa en…". Están en `cases` de `src/content.json`.
 
 ## 3. Video
 

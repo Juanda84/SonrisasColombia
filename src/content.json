@@ -36,10 +36,33 @@
     "cityStrip": "Te atendemos en",
     "resultsTitle": "Pequeños cambios.\nUna expresión distinta.",
     "resultsLead": "Forma, largo y color se planean contigo antes de tocar un solo diente. Así sabes qué esperar desde la primera videollamada.",
-    "resultsExample": "Contorno y simetría",
-    "caseSlots": [
-      "Aquí pones: foto real ANTES de un paciente (con autorización firmada)",
-      "Aquí pones: foto real DESPUÉS del mismo paciente, mismo ángulo y luz"
+    "resultsExample": "Casos reales de nuestros pacientes",
+    "cases": [
+      {
+        "img": "case-real-2",
+        "caption": "Diseño de sonrisa en los dientes superiores",
+        "alt": "Antes y después de un paciente real. Antes: dientes superiores amarillentos, con un espacio entre los incisivos centrales, bordes desgastados y una corona antigua con el margen oscuro. Después: dientes superiores blancos, del mismo tamaño y sin espacios."
+      },
+      {
+        "img": "case-real-4",
+        "caption": "Diseño de sonrisa en ambas arcadas",
+        "alt": "Antes y después de un paciente real en una sonrisa amplia. Antes: dientes amarillentos con bordes desgastados y desiguales. Después: dientes superiores e inferiores blancos, parejos y en armonía con los labios."
+      },
+      {
+        "img": "case-real-1",
+        "caption": "Diseño de sonrisa en ambas arcadas",
+        "alt": "Antes y después de un paciente real. Antes: dientes superiores de tamaños y colores distintos e incisivos inferiores amarillentos, apiñados y con espacios. Después: dientes superiores e inferiores blancos, alineados y de forma uniforme."
+      },
+      {
+        "img": "case-real-5",
+        "caption": "Diseño de sonrisa en ambas arcadas",
+        "alt": "Antes y después de un paciente real. Antes: dientes superiores apiñados, girados y con manchas, con un incisivo central oscurecido. Después: dientes superiores e inferiores blancos, alineados y parejos."
+      },
+      {
+        "img": "case-real-3",
+        "caption": "Diseño de sonrisa en ambas arcadas",
+        "alt": "Antes y después de un paciente real. Antes: dientes superiores de tamaños desiguales e inferiores amarillentos y apiñados. Después: dientes superiores e inferiores blancos, alineados y en proporción."
+      }
     ],
     "caseVideo": "Aquí pones: video vertical de 15–30 s de un paciente real contando su experiencia (con autorización)",
     "treatmentsTitle": "Elige cómo quieres\ntu sonrisa.",
@@ -399,10 +422,33 @@
     "cityStrip": "We see patients in",
     "resultsTitle": "Small changes.\nA different expression.",
     "resultsLead": "Shape, length and shade are planned with you before a single tooth is touched, so you know what to expect from the first video call.",
-    "resultsExample": "Contour and symmetry",
-    "caseSlots": [
-      "Aquí pones: foto real ANTES de un paciente (con autorización firmada)",
-      "Aquí pones: foto real DESPUÉS del mismo paciente, mismo ángulo y luz"
+    "resultsExample": "Real cases from our patients",
+    "cases": [
+      {
+        "img": "case-real-2",
+        "caption": "Smile design on the upper teeth",
+        "alt": "Before and after of a real patient. Before: yellowish upper teeth with a gap between the front teeth, worn edges and an old crown with a dark margin. After: white upper teeth, even in size and with no gaps."
+      },
+      {
+        "img": "case-real-4",
+        "caption": "Smile design on both arches",
+        "alt": "Before and after of a real patient in a wide smile. Before: yellowish teeth with worn, uneven edges. After: white, even upper and lower teeth in harmony with the lips."
+      },
+      {
+        "img": "case-real-1",
+        "caption": "Smile design on both arches",
+        "alt": "Before and after of a real patient. Before: upper teeth of different sizes and shades, and yellowish, crowded lower front teeth with gaps. After: white, aligned upper and lower teeth with a uniform shape."
+      },
+      {
+        "img": "case-real-5",
+        "caption": "Smile design on both arches",
+        "alt": "Before and after of a real patient. Before: crowded, rotated and stained upper teeth, with one darkened front tooth. After: white, aligned and even upper and lower teeth."
+      },
+      {
+        "img": "case-real-3",
+        "caption": "Smile design on both arches",
+        "alt": "Before and after of a real patient. Before: upper teeth of uneven sizes and yellowish, crowded lower teeth. After: white upper and lower teeth, aligned and in proportion."
+      }
     ],
     "caseVideo": "Aquí pones: video vertical de 15–30 s de un paciente real contando su experiencia (con autorización)",
     "treatmentsTitle": "Choose how you want\nyour smile.",
