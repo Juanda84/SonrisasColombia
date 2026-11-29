@@ -191,7 +191,7 @@ def render_case(c, sizes, *, klass='case'):
     return f'<figure class="{klass}">{pic}<figcaption>{e(c["caption"])}</figcaption></figure>'
 
 
-def render_results(d, lang):
+def render_results(d):
     featured, *rest = d['cases']
     grid = ''.join(render_case(c, '(max-width: 760px) 82vw, (max-width: 1080px) 44vw, 480px') for c in rest)
     return f'''
@@ -209,7 +209,6 @@ def render_results(d, lang):
   </div>
   <div class="wrap results__cases">
     <div class="results__pair">{grid}</div>
-    {ph(d['caseVideo'], 'video')}
   </div>
 </section>'''
 
@@ -411,11 +410,16 @@ def render_team(d):
                               widths=widths, w=420, h=560, klass=f'team__ph team__ph--{angle}'))
 
     def profile(doc):
+        bio = doc.get('bio') or [doc['text']]
+        paragraphs = ''.join(f'<p>{e(paragraph)}</p>' for paragraph in bio)
+        credentials = doc.get('credentials', '')
+        credentials_html = ''
+        if credentials:
+            credentials_html = ph(credentials, 'inline') if is_ph(credentials) else f'<p class="doc__cred">{e(credentials)}</p>'
         return f'''<div class="doc">
           <p class="doc__role">{e(doc['role'])}</p>
           <h3>{e(d['doctorPrefix'])} {e(doc['name'])}</h3>
-          <p>{e(doc['text'])}</p>
-          {ph(doc['credentials'], 'inline') if is_ph(doc['credentials']) else '<p class="doc__cred">' + e(doc['credentials']) + '</p>'}
+          <div class="doc__bio">{paragraphs}</div>{credentials_html}
         </div>'''
     return f'''
 <section class="sec sec--stone" id="doctoras" aria-labelledby="team-title">
@@ -895,7 +899,7 @@ for lang, d in CONTENT.items():
     # ---- portada
     alts = {'es-PR': '/', 'en-US': '/en/'}
     sections = ''.join([
-        render_hero(d, lang), render_xmas_home(d, P, home), render_results(d, lang), render_treatments(d), render_calculator(d),
+        render_hero(d, lang), render_xmas_home(d, P, home), render_results(d), render_treatments(d), render_calculator(d),
         render_includes(d), render_steps(d), render_cities(d, P, home), render_team(d), render_reviews(d),
         render_faq(d), render_closing(d),
     ])

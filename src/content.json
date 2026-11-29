@@ -64,7 +64,6 @@
         "alt": "Antes y después de un paciente real. Antes: dientes superiores de tamaños desiguales e inferiores amarillentos y apiñados. Después: dientes superiores e inferiores blancos, alineados y en proporción."
       }
     ],
-    "caseVideo": "Aquí pones: video vertical de 15–30 s de un paciente real contando su experiencia (con autorización)",
     "treatmentsTitle": "Elige cómo quieres\ntu sonrisa.",
     "treatmentsLead": "Tres caminos, un mismo cuidado. En la valoración te decimos cuál tiene sentido para tus dientes y tu presupuesto.",
     "treatmentImages": {
@@ -263,16 +262,27 @@
       {
         "id": "katherine",
         "name": "Katherine Peña",
-        "role": "Ortodoncista",
-        "text": "Se encarga de que tus dientes y tu mordida estén alineados, para que el resultado se vea bien y dure.",
-        "credentials": "Aquí pones: universidad, especialización, años de experiencia y número de registro (ReTHUS)"
+        "role": "Odontóloga · Especialista en Ortodoncia, Ortopedia Maxilar y Ortodoncia Invisible",
+        "bio": [
+          "Soy odontóloga con más de 10 años de experiencia, especialista en Ortodoncia y Ortopedia Maxilar, con amplia experiencia en ortodoncia invisible Invisalign.",
+          "Me apasionan la innovación y la tecnología aplicadas a la odontología. Mi enfoque está orientado a transformar sonrisas mediante ortodoncia invisible, planificación digital avanzada y herramientas tecnológicas de última generación.",
+          "A través de Invisalign, integro ciencia, experiencia clínica y tecnología para diseñar tratamientos personalizados, buscando resultados estéticos, funcionales y predecibles.",
+          "Mi compromiso es ofrecer una experiencia odontológica innovadora, precisa y personalizada. Creo en el poder de la tecnología para transformar sonrisas y en la excelencia como filosofía de trabajo."
+        ],
+        "credentials": ""
       },
       {
         "id": "vanessa",
-        "name": "Vanessa Pulgarin",
-        "role": "Odontóloga, diseño de sonrisa",
-        "text": "Diseña contigo la forma, el color y la proporción de tus carillas, en resina o porcelana.",
-        "credentials": "Aquí pones: universidad, estudios en estética dental, años de experiencia y número de registro (ReTHUS)"
+        "name": "Vanessa Pulgarín",
+        "role": "Odontóloga · Especialista en Rehabilitación Oral",
+        "bio": [
+          "Soy especialista en Rehabilitación Oral con más de 10 años de experiencia, apasionada por el arte de transformar sonrisas a través de la estética, la ciencia y la innovación.",
+          "Cuento con amplia experiencia en diseño de sonrisa, carillas dentales y rehabilitación oral estética. Integro técnicas avanzadas, materiales de alta calidad y tecnología de vanguardia para crear sonrisas armónicas, naturales y personalizadas.",
+          "Mi filosofía combina precisión clínica, sensibilidad estética y una visión integral de cada paciente. Una sonrisa extraordinaria no solo debe verse hermosa: también debe conservar su funcionalidad, naturalidad y salud.",
+          "Me apasiona crear resultados que resalten la belleza de cada persona, respetando sus rasgos y buscando siempre la armonía entre estética y función.",
+          "Mi propósito es diseñar sonrisas que reflejen confianza, naturalidad y autenticidad, porque cada sonrisa merece ser única."
+        ],
+        "credentials": ""
       }
     ],
     "portraitAlts": [
@@ -280,7 +290,7 @@
       "La Dra. Katherine Peña de pie junto a un sillón dental",
       "Retrato de la Dra. Katherine Peña con los brazos cruzados"
     ],
-    "vanessaPhoto": "Aquí pones: foto profesional de la Dra. Vanessa Pulgarin (vertical, 1200×1600, mismo estilo que las de Katherine)",
+    "vanessaPhoto": "Aquí pones: foto profesional de la Dra. Vanessa Pulgarín (vertical, 1200×1600, mismo estilo que las de Katherine)",
     "reviewsTitle": "Lo que dicen\nnuestros pacientes.",
     "reviewsLead": "Reseñas reales de pacientes que viajaron desde Puerto Rico y Estados Unidos.",
     "reviews": [
@@ -300,7 +310,7 @@
       ],
       [
         "¿Es seguro hacerse carillas en Colombia?",
-        "Colombia es uno de los destinos de turismo dental más elegidos de América. Lo importante es saber con quién te atiendes: pide el registro profesional de tu odontóloga (ReTHUS), un presupuesto por escrito y un plan de seguimiento. Te damos los tres antes de que viajes."
+        "Colombia es uno de los destinos de turismo dental más elegidos de América. Lo importante es saber con quién te atiendes: verifica la formación y experiencia de tu odontóloga, pide un presupuesto por escrito y un plan de seguimiento. Te compartimos esa información antes de que viajes."
       ],
       [
         "¿Cuántos días debo quedarme en Colombia?",
@@ -450,7 +460,6 @@
         "alt": "Before and after of a real patient. Before: upper teeth of uneven sizes and yellowish, crowded lower teeth. After: white upper and lower teeth, aligned and in proportion."
       }
     ],
-    "caseVideo": "Aquí pones: video vertical de 15–30 s de un paciente real contando su experiencia (con autorización)",
     "treatmentsTitle": "Choose how you want\nyour smile.",
     "treatmentsLead": "Three paths, the same care. In your consultation we tell you which one makes sense for your teeth and your budget.",
     "treatmentImages": {
@@ -649,16 +658,27 @@
       {
         "id": "katherine",
         "name": "Katherine Peña",
-        "role": "Orthodontist",
-        "text": "Makes sure your teeth and bite are aligned, so your result looks great and lasts.",
-        "credentials": "Aquí pones: universidad, especialización, años de experiencia y número de registro (ReTHUS)"
+        "role": "Dentist · Specialist in Orthodontics, Maxillary Orthopedics and Invisible Orthodontics",
+        "bio": [
+          "I am a dentist with more than 10 years of experience, a specialist in Orthodontics and Maxillary Orthopedics, with extensive experience in Invisalign clear aligner treatment.",
+          "I am passionate about innovation and technology in dentistry. My approach focuses on transforming smiles through invisible orthodontics, advanced digital planning and state-of-the-art technology.",
+          "Through Invisalign, I combine science, clinical experience and technology to design personalized treatments aimed at aesthetic, functional and predictable results.",
+          "My commitment is to provide an innovative, precise and personalized dental experience. I believe in the power of technology to transform smiles and in excellence as a guiding principle."
+        ],
+        "credentials": ""
       },
       {
         "id": "vanessa",
-        "name": "Vanessa Pulgarin",
-        "role": "Dentist, smile design",
-        "text": "Designs the shape, shade and proportion of your veneers with you, in composite or porcelain.",
-        "credentials": "Aquí pones: universidad, estudios en estética dental, años de experiencia y número de registro (ReTHUS)"
+        "name": "Vanessa Pulgarín",
+        "role": "Dentist · Specialist in Oral Rehabilitation",
+        "bio": [
+          "I am a specialist in Oral Rehabilitation with more than 10 years of experience, passionate about transforming smiles through aesthetics, science and innovation.",
+          "I have extensive experience in smile design, dental veneers and aesthetic oral rehabilitation. I combine advanced techniques, high-quality materials and cutting-edge technology to create harmonious, natural and personalized smiles.",
+          "My philosophy combines clinical precision, aesthetic sensitivity and a comprehensive view of each patient. An extraordinary smile should not only look beautiful; it should also preserve function, natural appearance and oral health.",
+          "I am passionate about creating results that highlight each person's beauty, respect their individual features and achieve harmony between aesthetics and function.",
+          "My purpose is to design smiles that reflect confidence, natural beauty and authenticity, because every smile deserves to be unique."
+        ],
+        "credentials": ""
       }
     ],
     "portraitAlts": [
@@ -666,7 +686,7 @@
       "Dr. Katherine Peña standing beside a dental chair",
       "Portrait of Dr. Katherine Peña with arms crossed"
     ],
-    "vanessaPhoto": "Aquí pones: foto profesional de la Dra. Vanessa Pulgarin (vertical, 1200×1600, mismo estilo que las de Katherine)",
+    "vanessaPhoto": "Aquí pones: foto profesional de la Dra. Vanessa Pulgarín (vertical, 1200×1600, mismo estilo que las de Katherine)",
     "reviewsTitle": "What our\npatients say.",
     "reviewsLead": "Real reviews from patients who traveled from Puerto Rico and the U.S.",
     "reviews": [
@@ -686,7 +706,7 @@
       ],
       [
         "Is it safe to get veneers in Colombia?",
-        "Colombia is one of the most popular dental travel destinations in the Americas. What matters is who treats you: ask for your dentist's professional registration (ReTHUS), a written quote and a follow-up plan. We give you all three before you travel."
+        "Colombia is one of the most popular dental travel destinations in the Americas. What matters is who treats you: review your dentist's training and experience, ask for a written quote and a follow-up plan. We share that information before you travel."
       ],
       [
         "How many days should I stay in Colombia?",

@@ -28,7 +28,7 @@ Luego abre http://127.0.0.1:8765/ (español) o http://127.0.0.1:8765/en/ (inglé
 ## Secciones
 
 1. Portada con precio "desde", comparador antes/después con barrido animado y las 5 ciudades.
-2. Resultados: segundo comparador y espacios para casos reales y un video testimonial.
+2. Resultados: segundo comparador y espacios para casos reales.
 3. Tratamientos: resina, porcelana y ortodoncia, con precio, días de referencia y botón de WhatsApp que indica el tratamiento.
 4. Calculadora "¿Cuánto te ahorras?": cotización estilo recibo que se envía por WhatsApp con material, cantidad, país y ciudad.
 5. Qué incluye el plan.
