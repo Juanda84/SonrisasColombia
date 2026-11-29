@@ -703,10 +703,27 @@ details[open] > summary .plus::after { transform: translate(-50%, -50%) rotate(0
 .xmas h2 { font-size: clamp(38px, 4.4vw, 68px); }
 .xmas .lead { color: #e2d8c8; }
 .xmas__tip { padding: 14px 18px; border-left: 2px solid var(--gold); background: rgba(212, 180, 131, .08); border-radius: 0 12px 12px 0; font-size: 15px; color: #efe5d3; max-width: 34em; }
-.xmas__cities { display: grid; gap: 10px; }
-.xmas__cities a { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border: 1px solid var(--line-d); border-radius: 16px; background: rgba(255, 255, 255, .03); font-family: var(--serif); font-size: clamp(20px, 1.8vw, 26px); transition: border-color .3s, background-color .3s, transform .4s var(--ease); }
-.xmas__cities a::after { content: ""; width: 9px; height: 9px; border-top: 1.5px solid var(--gold); border-right: 1.5px solid var(--gold); transform: rotate(45deg); }
-.xmas__cities a:hover { border-color: rgba(212, 180, 131, .6); background: rgba(212, 180, 131, .08); transform: translateX(6px); }
+.xmas--home { padding: clamp(48px, 6vw, 76px) 0; }
+.xmas--home .xmas__in { grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); }
+.xmas--home h2 { font-size: clamp(36px, 4vw, 58px); }
+.xmas__actions { display: grid; gap: 14px; align-content: center; justify-items: start; }
+.xmas__switcher { margin: -20px 0 32px; }
+.xmas-picker { position: relative; width: min(100%, 440px); }
+.xmas-picker summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 56px; padding: 14px 18px; border: 1px solid var(--gold); border-radius: 999px; background: var(--gold); color: #17110a; cursor: pointer; font-weight: 800; list-style: none; box-shadow: 0 8px 28px rgba(0, 0, 0, .2); transition: transform 160ms var(--ease); }
+.xmas-picker summary::-webkit-details-marker { display: none; }
+.xmas-picker summary:active { transform: scale(.97); }
+.xmas-picker summary:focus-visible { outline: 2px solid var(--ivory); outline-offset: 4px; }
+.xmas-picker summary::after { content: "+"; display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid rgba(23, 17, 10, .35); border-radius: 50%; font-size: 20px; line-height: 1; transition: transform .25s var(--ease); }
+.xmas-picker[open] summary::after { transform: rotate(45deg); }
+.xmas-picker__panel { position: absolute; z-index: 4; top: calc(100% + 10px); left: 0; width: min(440px, 88vw); padding: 16px; border: 1px solid rgba(212, 180, 131, .4); border-radius: 20px; background: #17130f; box-shadow: 0 20px 50px rgba(0, 0, 0, .45); }
+.xmas-picker__panel p { margin: 0 4px 10px; color: #cfc3b0; font-size: 13px; }
+.xmas-picker__panel ul { display: grid; gap: 5px; }
+.xmas-picker__panel a, .xmas-picker__panel span { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 44px; padding: 10px 12px; border-radius: 11px; }
+.xmas-picker__panel a { color: var(--ivory); transition: color .2s, background-color .2s; }
+.xmas-picker__panel a:hover, .xmas-picker__panel a:focus-visible { color: var(--gold-hi); background: rgba(212, 180, 131, .1); }
+.xmas-picker__panel span[aria-current] { color: var(--gold-hi); background: rgba(212, 180, 131, .12); }
+.xmas-picker__panel small { color: #b9ad9a; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.xmas--home .xmas-picker__panel { position: static; width: 100%; margin-top: 10px; }
 .xmas__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .xmas__list li { padding: clamp(24px, 3vw, 36px); border: 1px solid var(--line-d); border-radius: 22px; background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .01)); }
 .xmas__list h3 { margin-bottom: 8px; }
@@ -739,6 +756,6 @@ details[open] > summary .plus::after { transform: translate(-50%, -50%) rotate(0
 @media (max-width: 1080px) { .xgal__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .xgal__item:last-child { grid-column: 1 / -1; } }
 @media (max-width: 760px) { .xgal__grid { grid-template-columns: minmax(0, 1fr); } .xgal__item:last-child { grid-column: auto; } }
 @media (prefers-reduced-motion: reduce) { .xgal__img img { transition: none; } .xgal__item:hover .xgal__img img { transform: none; } }
-@media (max-width: 1080px) { .xmas__in { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 760px) { .xmas__list { grid-template-columns: minmax(0, 1fr); } .xmas__copy .btn { width: 100%; white-space: normal; } }
+@media (max-width: 1080px) { .xmas__in, .xmas--home .xmas__in { grid-template-columns: minmax(0, 1fr); } .xmas--home .xmas__in { gap: 28px; } }
+@media (max-width: 760px) { .xmas__list { grid-template-columns: minmax(0, 1fr); } .xmas__actions, .xmas__actions .btn, .xmas-picker { width: 100%; } .xmas__actions .btn { white-space: normal; } .xmas-picker__panel { position: static; width: 100%; margin-top: 10px; } .xmas__switcher { margin: -8px 0 28px; } }
 @media (prefers-reduced-motion: reduce) { .xmas__lights i { animation: none; opacity: .5; } }

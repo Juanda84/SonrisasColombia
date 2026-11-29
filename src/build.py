@@ -48,7 +48,8 @@ PRICES = {
 
 PLACEHOLDER = 'Aquí pones:'
 COP_PER_USD = 3300  # tasa de referencia para mostrar entradas en USD (TRM nov. 2026 ≈ 3.300)
-SEASON_END = '2027-01-12'  # la sección de Navidad deja de generarse (y se oculta en el navegador) después de esta fecha
+SEASON_HOME_END = '2026-12-31'  # la invitación a viajar en diciembre desaparece al terminar el mes
+SEASON_END = '2027-01-12'  # las guías de alumbrados siguen disponibles mientras haya planes vigentes
 CITY_PHOTO = {'armenia': 'cocora'}  # foto principal de cada ciudad: /assets/destination-<valor>-*
 CREDITS = json.loads((BASE / 'src/photo-credits.json').read_text(encoding='utf-8'))
 
@@ -674,34 +675,48 @@ def render_places(P, city_id, city_name):
 </section>'''
 
 
-def season_on():
-    return date.today().isoformat() <= SEASON_END
+def season_on(end=SEASON_END):
+    return date.today().isoformat() <= end
 
 
 def lights():
-    dots = ''.join(f'<i style="--x:{(i * 37) % 100}%;--y:{(i * 53) % 100}%;--d:{(i % 7) * 0.45:.2f}s;--s:{2 + i % 3}px"></i>' for i in range(42))
+    dots = ''.join(f'<i style="--x:{(i * 37) % 100}%;--y:{(i * 53) % 100}%;--d:{(i % 7) * 0.45:.2f}s;--s:{2 + i % 3}px"></i>' for i in range(18))
     return f'<div class="xmas__lights" aria-hidden="true">{dots}</div>'
 
 
+def xmas_city_picker(d, P, home, current=''):
+    X = P['xmas']
+    options = []
+    for city in d['cities']:
+        label = X['seeCity'].replace('{city}', city['name'])
+        if city['id'] == current:
+            options.append(f'<li><span aria-current="page">{e(label)}<small>{e(X["currentCity"])}</small></span></li>')
+        else:
+            href = f'{home}{P["cities"][city["id"]]["slug"]}/#navidad'
+            options.append(f'<li><a href="{href}">{e(label)}</a></li>')
+    return (f'<details class="xmas-picker"><summary>{e(X["pickerLabel"])}</summary>'
+            f'<div class="xmas-picker__panel"><p>{e(X["pickerHint"])}</p><ul>{"".join(options)}</ul></div></details>')
+
+
 def render_xmas_home(d, P, home):
-    if not season_on():
+    if not season_on(SEASON_HOME_END):
         return ''
     X = P['xmas']
-    links = ''.join(f'<li><a href="{home}{P["cities"][c["id"]]["slug"]}/#navidad">{e(X["seeCity"].replace("{city}", c["name"]))}</a></li>'
-                    for c in d['cities'])
     title = lines(X['homeTitle'])
     return f'''
-<section class="xmas" id="navidad" aria-labelledby="xmas-title" data-season-end="{SEASON_END}">
+<section class="xmas xmas--home" id="navidad" aria-labelledby="xmas-title" data-season-end="{SEASON_HOME_END}">
   {lights()}
   <div class="wrap xmas__in">
     <div class="xmas__copy" data-reveal>
       <p class="kicker">{e(X['kicker'])}</p>
       <h2 id="xmas-title">{title}</h2>
       <p class="lead">{e(X['homeLead'])}</p>
-      <p class="xmas__tip">{e(X['homeTip'])}</p>
-      {wa_button(X['cta'], 'btn btn--gold btn--lg', f'data-wa-text="{e(X["message"])}"')}
     </div>
-    <ul class="xmas__cities" data-reveal>{links}</ul>
+    <div class="xmas__actions" data-reveal>
+      {xmas_city_picker(d, P, home)}
+      {wa_button(X['cta'], 'btn btn--line', f'data-wa-text="{e(X["message"])}"')}
+      <p class="xmas__tip">{e(X['homeTip'])}</p>
+    </div>
   </div>
 </section>'''
 
@@ -725,7 +740,7 @@ def xmas_gallery(P, X, city_id, city_name):
             f'<p>{e(X["galleryNote"])}</p></div><ul class="xgal__grid">{"".join(shots)}</ul></div>')
 
 
-def render_xmas_city(P, city_id, city_name):
+def render_xmas_city(d, P, home, city_id, city_name):
     if not season_on():
         return ''
     X = P['xmas']
@@ -740,6 +755,7 @@ def render_xmas_city(P, city_id, city_name):
       <div><p class="kicker">{e(X['kicker'])}</p><h2 id="xmas-title">{e(X['cityTitle'].replace('{city}', city_name))}</h2></div>
       <p class="lead">{e(X['cityLead'])}</p>
     </div>
+    <div class="xmas__switcher" data-reveal>{xmas_city_picker(d, P, home, city_id)}</div>
     <ul class="xmas__list" data-reveal>{items}</ul>
     {xmas_gallery(P, X, city_id, city_name)}
     <div class="xmas__foot">
@@ -929,7 +945,7 @@ for lang, d in CONTENT.items():
             page_hero(d, P, crumbs, cp['h1'], fill(cp['lead']), city_media(d, c['id'])),
             render_why(P['whyTitle'].replace('{city}', c['name']), cp['why']),
             render_places(P, c['id'], c['name']),
-            render_xmas_city(P, c['id'], c['name']),
+            render_xmas_city(d, P, home, c['id'], c['name']),
             render_treatments(d), render_steps(d, c['name']), render_travel(d, P, lang, c['id']),
             render_faq(d, P['cityFaqTitle'].replace('{city}', c['name']), cp['faqs']), render_closing(d),
         ])

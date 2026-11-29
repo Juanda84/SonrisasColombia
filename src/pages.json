@@ -465,8 +465,8 @@
   "placesNote": "Valores aproximados por adulto, consultados en noviembre de 2026 (1 USD ≈ {rate} COP). Pueden cambiar por temporada o día de la semana: confirma en el sitio oficial antes de ir. El transporte va aparte.",
   "xmas": {
    "kicker": "Temporada de Navidad 2026",
-   "homeTitle": "Esta Navidad,\nestrena sonrisa\ny vive los alumbrados.",
-   "homeLead": "Diciembre es el mes más bonito para viajar a Colombia: ciudades iluminadas, novenas, ferias y familia. Haz tu tratamiento y aprovecha las noches para recorrer los alumbrados.",
+   "homeTitle": "Los alumbrados,\nciudad por ciudad.",
+   "homeLead": "Combina tu tratamiento con las noches de Navidad. Elige una ciudad y descubre sus alumbrados, recorridos y planes después de tus citas.",
    "homeTip": "Diciembre es temporada alta. Si quieres viajar en esas fechas, escríbenos pronto para coordinar tus citas antes de comprar el vuelo.",
    "cta": "Quiero viajar en diciembre",
    "message": "¡Hola! Quiero hacer mi tratamiento en diciembre y aprovechar la Navidad en Colombia. ¿Qué fechas tienen disponibles?",
@@ -474,6 +474,9 @@
    "cityLead": "Si viajas en diciembre, esto es lo que no te puedes perder después de tus citas.",
    "note": "Fechas tomadas de anuncios oficiales y de la temporada anterior. Pueden cambiar: confírmalas en la alcaldía de cada ciudad antes de viajar.",
    "seeCity": "Ver Navidad en {city}",
+   "pickerLabel": "Ver alumbrados por ciudad",
+   "pickerHint": "Elige la ciudad que quieres explorar:",
+   "currentCity": "Estás aquí",
    "cities": {
     "bogota": [
      [
@@ -1093,8 +1096,8 @@
   "placesNote": "Approximate prices per adult, checked in November 2026 (1 USD ≈ {rate} COP). They may change by season or day of the week: confirm on the official site before you go. Transportation is extra.",
   "xmas": {
    "kicker": "Christmas season 2026",
-   "homeTitle": "This Christmas,\nshow off a new smile\nunder the lights.",
-   "homeLead": "December is the most beautiful month to visit Colombia: illuminated cities, novenas, fairs and family. Get your treatment done and spend your evenings walking the Christmas lights.",
+   "homeTitle": "Christmas lights,\ncity by city.",
+   "homeLead": "Combine your treatment with Colombia's Christmas nights. Choose a city to discover its lights, routes and plans after your appointments.",
    "homeTip": "December is high season. If you want to travel then, message us soon so we can set your appointments before you buy your flight.",
    "cta": "I want to travel in December",
    "message": "Hi! I'd like to do my treatment in December and enjoy Christmas in Colombia. Which dates do you have available?",
@@ -1102,6 +1105,9 @@
    "cityLead": "If you travel in December, here's what you can't miss after your appointments.",
    "note": "Dates come from official announcements and last season. They may change: confirm them with each city's government before you travel.",
    "seeCity": "See Christmas in {city}",
+   "pickerLabel": "See lights by city",
+   "pickerHint": "Choose the city you want to explore:",
+   "currentCity": "You are here",
    "cities": {
     "bogota": [
      [
