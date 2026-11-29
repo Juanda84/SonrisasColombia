@@ -22,7 +22,7 @@ PAGES = json.loads((BASE / 'src/pages.json').read_text(encoding='utf-8'))
 TEMPLATE = Template((BASE / 'src/page.html').read_text(encoding='utf-8'))
 
 DEFAULT_SITE_URL = 'https://sonrisascolombia.com'
-DEFAULT_WHATSAPP = '573044650264'
+DEFAULT_WHATSAPP = '573023838387'
 
 url = (os.getenv('PUBLIC_SITE_URL', '') or DEFAULT_SITE_URL).rstrip('/')
 parsed = urlparse(url)
