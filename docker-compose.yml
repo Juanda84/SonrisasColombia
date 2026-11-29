@@ -4,7 +4,6 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        PUBLIC_WHATSAPP_NUMBER: ${PUBLIC_WHATSAPP_NUMBER:-}
         PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-}
         PUBLIC_GA4_ID: ${PUBLIC_GA4_ID:-}
         PUBLIC_META_PIXEL_ID: ${PUBLIC_META_PIXEL_ID:-}

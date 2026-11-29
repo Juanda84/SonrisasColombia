@@ -54,10 +54,11 @@ También se generan `sitemap.xml` (con hreflang), `robots.txt` (con permisos exp
 
 ## Configuración
 
+El número de WhatsApp está fijo en `WHATSAPP` dentro de `src/build.py` (hoy `573023838387`). Para cambiarlo se edita esa línea y se vuelve a desplegar; ninguna variable de Coolify lo reemplaza.
+
 Valores por defecto en `src/build.py` (se pueden cambiar con variables de entorno):
 
 - `PUBLIC_SITE_URL`: `https://sonrisascolombia.com`. Genera canonical, hreflang, Open Graph, sitemap y datos estructurados (`Dentist`).
-- `PUBLIC_WHATSAPP_NUMBER`: `573023838387`.
 - `ENABLE_INDEXING`: `false`. Cámbialo a `true` cuando no queden contenidos pendientes, para que Google indexe el sitio.
 - `PUBLIC_GA4_ID`, `PUBLIC_META_PIXEL_ID`, `PUBLIC_GTM_ID`: reservados. El código todavía no carga medición.
 

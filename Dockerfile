@@ -2,7 +2,6 @@ FROM python:3.13-alpine AS builder
 WORKDIR /app
 COPY src/ ./src/
 COPY site/ ./site/
-ARG PUBLIC_WHATSAPP_NUMBER=""
 ARG PUBLIC_SITE_URL=""
 ARG PUBLIC_GA4_ID=""
 ARG PUBLIC_META_PIXEL_ID=""

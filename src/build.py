@@ -9,6 +9,7 @@ el sitio como un recuadro punteado para que sepas qué reemplazar.
 import json
 import math
 import os
+import re
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -22,14 +23,18 @@ PAGES = json.loads((BASE / 'src/pages.json').read_text(encoding='utf-8'))
 TEMPLATE = Template((BASE / 'src/page.html').read_text(encoding='utf-8'))
 
 DEFAULT_SITE_URL = 'https://sonrisascolombia.com'
-DEFAULT_WHATSAPP = '573023838387'
+# Número de WhatsApp del consultorio: 57 (Colombia) + celular, sin espacios ni '+'.
+# Es el único lugar donde se define; no se puede cambiar con variables de entorno.
+WHATSAPP = '573023838387'
 
 url = (os.getenv('PUBLIC_SITE_URL', '') or DEFAULT_SITE_URL).rstrip('/')
 parsed = urlparse(url)
 if parsed.scheme != 'https' or not parsed.netloc or parsed.query or parsed.fragment:
     raise ValueError('PUBLIC_SITE_URL must be a clean absolute HTTPS URL')
 indexable = os.getenv('ENABLE_INDEXING', 'false').lower() == 'true'
-whatsapp = os.getenv('PUBLIC_WHATSAPP_NUMBER', '') or DEFAULT_WHATSAPP
+if not re.fullmatch(r'57\d{10}', WHATSAPP):
+    raise ValueError('WHATSAPP debe ser 57 seguido de los 10 dígitos del celular')
+whatsapp = WHATSAPP
 
 # Valores aproximados de referencia (USD por diente), investigados en nov. 2026.
 # Colombia: resina 120–400, porcelana 300–650. Puerto Rico: porcelana 600–900.
