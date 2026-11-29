@@ -290,7 +290,11 @@
       "La Dra. Katherine Peña de pie junto a un sillón dental",
       "Retrato de la Dra. Katherine Peña con los brazos cruzados"
     ],
-    "vanessaPhoto": "Aquí pones: foto profesional de la Dra. Vanessa Pulgarín (vertical, 1200×1600, mismo estilo que las de Katherine)",
+    "vanessaPortraitAlts": [
+      "La Dra. Vanessa Pulgarín de pie y apoyada en un sillón dental",
+      "La Dra. Vanessa Pulgarín con los brazos cruzados en una clínica dental moderna",
+      "Retrato de la Dra. Vanessa Pulgarín con los brazos cruzados en una clínica dental"
+    ],
     "reviewsTitle": "Lo que dicen\nnuestros pacientes.",
     "reviewsLead": "Reseñas reales de pacientes que viajaron desde Puerto Rico y Estados Unidos.",
     "reviews": [
@@ -686,7 +690,11 @@
       "Dr. Katherine Peña standing beside a dental chair",
       "Portrait of Dr. Katherine Peña with arms crossed"
     ],
-    "vanessaPhoto": "Aquí pones: foto profesional de la Dra. Vanessa Pulgarín (vertical, 1200×1600, mismo estilo que las de Katherine)",
+    "vanessaPortraitAlts": [
+      "Dr. Vanessa Pulgarín standing and leaning on a dental chair",
+      "Dr. Vanessa Pulgarín with her arms crossed in a modern dental clinic",
+      "Portrait of Dr. Vanessa Pulgarín with her arms crossed in a dental clinic"
+    ],
     "reviewsTitle": "What our\npatients say.",
     "reviewsLead": "Real reviews from patients who traveled from Puerto Rico and the U.S.",
     "reviews": [

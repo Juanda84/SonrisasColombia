@@ -77,9 +77,8 @@ h3 { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; }
 .ph strong { font-weight: 800; }
 .ph__tag { display: inline-block; justify-self: center; margin-bottom: 8px; padding: 2px 9px; border-radius: 999px; background: rgba(125, 95, 49, .14); font-size: 11px; font-weight: 800; letter-spacing: .04em; }
 .sec--onyx .ph__tag, .ftr .ph__tag { background: rgba(212, 180, 131, .16); }
-.ph--media, .ph--portrait { display: grid; place-content: center; text-align: center; padding: 28px; }
+.ph--media { display: grid; place-content: center; text-align: center; padding: 28px; }
 .ph--media { aspect-ratio: 4 / 3; }
-.ph--portrait { aspect-ratio: 3 / 4; }
 .ph--quote { min-height: 220px; display: grid; align-content: center; }
 .ph--inline { margin-top: 14px; padding: 12px 14px; }
 
@@ -318,7 +317,7 @@ details[open] > summary .plus::after { transform: translate(-50%, -50%) rotate(0
 .cities__media-item .ph { height: 100%; aspect-ratio: auto; border-radius: 22px; }
 
 /* doctoras */
-.team { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; }
+.team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .team__card { display: grid; gap: 26px; align-content: start; padding: clamp(18px, 2vw, 24px); background: var(--paper); border-radius: 24px; }
 .team__mosaic { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; aspect-ratio: 5 / 4; }
 .team__ph { overflow: hidden; border-radius: 14px; min-height: 0; }
@@ -329,7 +328,6 @@ details[open] > summary .plus::after { transform: translate(-50%, -50%) rotate(0
 .doc__role { font-weight: 800; font-size: 13.5px; color: var(--gold-deep); }
 .doc p:not(.doc__role) { color: var(--ink-soft); }
 .doc__bio { display: grid; gap: 12px; }
-.team__card--v .ph--portrait { aspect-ratio: auto; min-height: 320px; height: 100%; max-height: 520px; }
 .team__cta { margin-top: 36px; }
 
 /* opiniones */

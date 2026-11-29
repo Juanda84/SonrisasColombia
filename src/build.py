@@ -403,11 +403,14 @@ def render_cities(d, P=None, prefix='/'):
 
 def render_team(d):
     kath, van = d['doctors']
-    photos = []
-    for angle, alt in zip(('feature', 'clinic', 'profile'), d['portraitAlts']):
-        widths = [420, 720] if angle == 'feature' else [420]
-        photos.append(picture(f'/assets/katherine-{angle}', alt, '(max-width: 760px) 86vw, 30vw',
-                              widths=widths, w=420, h=560, klass=f'team__ph team__ph--{angle}'))
+
+    def mosaic(prefix, alts):
+        photos = []
+        for angle, alt in zip(('feature', 'clinic', 'profile'), alts):
+            widths = [420, 720] if angle == 'feature' else [420]
+            photos.append(picture(f'/assets/{prefix}-{angle}', alt, '(max-width: 760px) 86vw, 30vw',
+                                  widths=widths, w=420, h=560, klass=f'team__ph team__ph--{angle}'))
+        return f'<div class="team__mosaic">{"".join(photos)}</div>'
 
     def profile(doc):
         bio = doc.get('bio') or [doc['text']]
@@ -430,11 +433,11 @@ def render_team(d):
     </div>
     <div class="team">
       <article class="team__card team__card--k" data-reveal>
-        <div class="team__mosaic">{''.join(photos)}</div>
+        {mosaic('katherine', d['portraitAlts'])}
         {profile(kath)}
       </article>
       <article class="team__card team__card--v" data-reveal>
-        {ph(d['vanessaPhoto'], 'portrait')}
+        {mosaic('vanessa', d['vanessaPortraitAlts'])}
         {profile(van)}
       </article>
     </div>
