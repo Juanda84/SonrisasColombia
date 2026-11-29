@@ -195,7 +195,7 @@ def render_hero(d, lang):
     </div>
     <div class="hero__visual" data-intro="2">
       <div class="frame">
-        <div class="frame__head"><span>{e(d['heroVisualTitle'])}</span><span class="frame__hint">{e(d['heroVisualHint'])}</span></div>
+        <div class="frame__head"><span>{e(d['heroVisualTitle'])}</span></div>
         {render_showcase(lang, d['heroVisualTitle'])}
       </div>
     </div>
@@ -210,27 +210,25 @@ def render_hero(d, lang):
 
 def render_case(c, sizes, *, klass='case'):
     pic = picture(f'/assets/{c["img"]}', c['alt'], sizes, widths=[480, 857], w=857, h=684)
-    return f'<figure class="{klass}">{pic}<figcaption>{e(c["caption"])}</figcaption></figure>'
+    return f'<figure class="{klass}" data-reveal>{pic}<figcaption>{e(c["caption"])}</figcaption></figure>'
 
 
 def render_results(d):
-    featured, *rest = d['cases']
-    grid = ''.join(render_case(c, '(max-width: 760px) 82vw, (max-width: 1080px) 44vw, 480px') for c in rest)
+    gallery = ''.join(render_case(c, '(max-width: 760px) 92vw, (max-width: 1080px) 46vw, 31vw') for c in d['cases'])
     return f'''
 <section class="sec sec--ivory" id="resultados" aria-labelledby="results-title">
-  <div class="wrap results">
-    <div class="results__copy" data-reveal>
-      <h2 id="results-title">{lines(d['resultsTitle'])}</h2>
-      <p class="lead">{e(d['resultsLead'])}</p>
-      {wa_button(d['cta'], 'btn btn--ink')}
+  <div class="wrap">
+    <div class="results__head">
+      <div class="results__title" data-reveal>
+        <p class="results__eyebrow">{e(d['resultsExample'])}</p>
+        <h2 id="results-title">{lines(d['resultsTitle'])}</h2>
+      </div>
+      <div class="results__intro" data-reveal>
+        <p class="lead">{e(d['resultsLead'])}</p>
+        {wa_button(d['cta'], 'btn btn--ink')}
+      </div>
     </div>
-    <div class="results__visual" data-reveal>
-      <p class="frame__label">{e(d['resultsExample'])}</p>
-      {render_case(featured, '(max-width: 1080px) 92vw, 640px', klass='case case--featured')}
-    </div>
-  </div>
-  <div class="wrap results__cases">
-    <div class="results__pair">{grid}</div>
+    <div class="results__gallery">{gallery}</div>
   </div>
 </section>'''
 
