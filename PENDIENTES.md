@@ -41,11 +41,11 @@ Confirma también los días de referencia en Colombia (hoy: resina 3–5 días, 
 
 - "Te respondemos con un estimado": confirma que el equipo puede contestar rápido por WhatsApp.
 - "Vuelos desde San Juan" (Bogotá): verifica las rutas vigentes antes de pautar.
-- Cuando no queden recuadros pendientes, activa la indexación en Google con `ENABLE_INDEXING=true`.
+- La indexación ya está activa con `ENABLE_INDEXING=true`. Usa `false` solo para una copia privada de revisión.
 
 ## 5. SEO, GEO y AEO (fuera del código)
 
-- **Activar la indexación:** `ENABLE_INDEXING=true` en Coolify cuando el contenido esté listo. Hasta entonces Google y las IAs no ven el sitio.
+- **Indexación:** `ENABLE_INDEXING=true` debe permanecer configurado en Coolify para que Google y las IAs puedan rastrear el sitio.
 - **Google Business Profile:** un perfil por sede (Bogotá, Medellín, Cali, Pereira) con dirección, horario, fotos y el enlace a su página (`/carillas-<ciudad>/`).
 - **Google Search Console:** verificar el dominio y enviar `https://sonrisascolombia.com/sitemap.xml`.
 - **Reseñas reales** en Google de pacientes de Puerto Rico y EE. UU. para fortalecer los perfiles de cada sede.

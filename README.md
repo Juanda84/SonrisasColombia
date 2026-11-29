@@ -59,7 +59,7 @@ El número de WhatsApp está fijo en `WHATSAPP` dentro de `src/build.py` (hoy `5
 Valores por defecto en `src/build.py` (se pueden cambiar con variables de entorno):
 
 - `PUBLIC_SITE_URL`: `https://sonrisascolombia.com`. Genera canonical, hreflang, Open Graph, sitemap y datos estructurados (`Dentist`).
-- `ENABLE_INDEXING`: `false`. Cámbialo a `true` cuando no queden contenidos pendientes, para que Google indexe el sitio.
+- `ENABLE_INDEXING`: `true`. El sitio se genera indexable; usa `false` únicamente en entornos de revisión privados.
 - `PUBLIC_GA4_ID`, `PUBLIC_META_PIXEL_ID`, `PUBLIC_GTM_ID`: reservados. El código todavía no carga medición.
 
 Todo el contenido se muestra siempre, con o sin dominio configurado.

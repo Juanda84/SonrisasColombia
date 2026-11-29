@@ -8,7 +8,7 @@ services:
         PUBLIC_GA4_ID: ${PUBLIC_GA4_ID:-}
         PUBLIC_META_PIXEL_ID: ${PUBLIC_META_PIXEL_ID:-}
         PUBLIC_GTM_ID: ${PUBLIC_GTM_ID:-}
-        ENABLE_INDEXING: ${ENABLE_INDEXING:-false}
+        ENABLE_INDEXING: ${ENABLE_INDEXING:-true}
     expose:
       - "80"
     restart: unless-stopped

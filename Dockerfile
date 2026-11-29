@@ -6,7 +6,7 @@ ARG PUBLIC_SITE_URL=""
 ARG PUBLIC_GA4_ID=""
 ARG PUBLIC_META_PIXEL_ID=""
 ARG PUBLIC_GTM_ID=""
-ARG ENABLE_INDEXING="false"
+ARG ENABLE_INDEXING="true"
 RUN python src/build.py
 
 FROM nginx:stable-alpine

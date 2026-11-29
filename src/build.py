@@ -32,7 +32,7 @@ url = (os.getenv('PUBLIC_SITE_URL', '') or DEFAULT_SITE_URL).rstrip('/')
 parsed = urlparse(url)
 if parsed.scheme != 'https' or not parsed.netloc or parsed.query or parsed.fragment:
     raise ValueError('PUBLIC_SITE_URL must be a clean absolute HTTPS URL')
-indexable = os.getenv('ENABLE_INDEXING', 'false').lower() == 'true'
+indexable = os.getenv('ENABLE_INDEXING', 'true').lower() == 'true'
 if not re.fullmatch(r'57\d{10}', WHATSAPP):
     raise ValueError('WHATSAPP debe ser 57 seguido de los 10 dígitos del celular')
 whatsapp = WHATSAPP
@@ -866,7 +866,8 @@ def write_page(lang, d, P, path, title, description, sections, graph, alts, *, p
         headerCta=wa_button(d['headerCta'], 'btn btn--gold btn--sm hdr__cta'),
         sections=sections, footerLine=e(d['footerLine']), footerExtra=footer_extra(d, P, lang),
         privacy=e(d['privacy']), copyright=e(d['copyright']), year=str(date.today().year),
-        privacyTitle=e(d['privacyTitle']), privacyText=e(d['privacyText']), privacyMore=ph(d['privacyMore'], 'inline'),
+        privacyTitle=e(d['privacyTitle']), privacyText=e(d['privacyText']),
+        privacyMore='' if not d.get('privacyMore') else f'<p>{e(d["privacyMore"])}</p>',
         floating=wa_button(d['ctaShort'], 'fab', f'aria-label="{e(d["headerCta"])}"'),
         mobileBar=wa_button(d['headerCta'], 'btn btn--gold btn--block'),
         client=json.dumps(client, ensure_ascii=False).replace('<', '\\u003c'),
