@@ -153,6 +153,28 @@ def render_comparison(key, lang, title, *, hero=False):
     </figure>'''
 
 
+def render_showcase(lang, title):
+    alt = ('Caso clínico {n}: comparación fotográfica de la sonrisa antes y después del tratamiento'
+           if lang == 'es' else
+           'Clinical case {n}: photographic comparison of the smile before and after treatment')
+    slides = []
+    for i in range(1, 7):
+        prefix = f'/assets/before-after-{i:02d}'
+        active = ' is-active' if i == 1 else ''
+        hidden = '' if i == 1 else ' aria-hidden="true"'
+        priority = 'fetchpriority="high"' if i == 1 else 'loading="eager" decoding="async"'
+        slides.append(
+            f'<figure class="showcase__slide{active}" data-showcase-slide{hidden}>'
+            f'<picture><source type="image/avif" srcset="{prefix}-480.avif 480w, {prefix}-861.avif 861w" '
+            f'sizes="(max-width: 760px) 92vw, 44vw"><img src="{prefix}-861.webp" '
+            f'srcset="{prefix}-480.webp 480w, {prefix}-861.webp 861w" sizes="(max-width: 760px) 92vw, 44vw" '
+            f'width="861" height="687" alt="{e(alt.format(n=i))}" {priority}></picture></figure>')
+    return (f'<div class="showcase" data-showcase aria-label="{e(title)}">'
+            f'<div class="showcase__stage">{"".join(slides)}'
+            f'<span class="showcase__count" aria-hidden="true"><span data-showcase-current>1</span> / 6</span>'
+            f'</div></div>')
+
+
 def render_hero(d, lang):
     title_lines = ''.join(f'<span class="ln"><span>{e(t)}</span></span>' for t in d['heroTitle'].split('\n'))
     proof = ''.join(f'<li>{CHECK}<span>{e(p)}</span></li>' for p in d['heroProof'])
@@ -174,7 +196,7 @@ def render_hero(d, lang):
     <div class="hero__visual" data-intro="2">
       <div class="frame">
         <div class="frame__head"><span>{e(d['heroVisualTitle'])}</span><span class="frame__hint">{e(d['heroVisualHint'])}</span></div>
-        {render_comparison('hero', lang, d['heroVisualTitle'], hero=True)}
+        {render_showcase(lang, d['heroVisualTitle'])}
       </div>
     </div>
   </div>
@@ -442,20 +464,6 @@ def render_team(d):
       </article>
     </div>
     <div class="team__cta">{wa_button(d['cta'], 'btn btn--ink')}</div>
-  </div>
-</section>'''
-
-
-def render_reviews(d):
-    cards = ''.join(f'<li>{ph(r, "quote", "Reseña pendiente")}</li>' for r in d['reviews'])
-    return f'''
-<section class="sec sec--onyx" id="opiniones" aria-labelledby="rev-title">
-  <div class="wrap">
-    <div class="sec__head" data-reveal>
-      <h2 id="rev-title">{lines(d['reviewsTitle'])}</h2>
-      <p class="lead">{e(d['reviewsLead'])}</p>
-    </div>
-    <ul class="reviews">{cards}</ul>
   </div>
 </section>'''
 
@@ -903,7 +911,7 @@ for lang, d in CONTENT.items():
     alts = {'es-PR': '/', 'en-US': '/en/'}
     sections = ''.join([
         render_hero(d, lang), render_xmas_home(d, P, home), render_results(d), render_treatments(d), render_calculator(d),
-        render_includes(d), render_steps(d), render_cities(d, P, home), render_team(d), render_reviews(d),
+        render_includes(d), render_steps(d), render_cities(d, P, home), render_team(d),
         render_faq(d), render_closing(d),
     ])
     graph = page_graph(d, lang, home, d['title'], d['description'], faqs=d['faqs'], extra=[howto_schema(d)])
@@ -938,7 +946,7 @@ for lang, d in CONTENT.items():
     crumbs = [(P['home'], home), (fill(pp['h1']).replace('\n', ' '), path)]
     updated = f'<p class="updated">{e(P["updatedLabel"])} <time datetime="{PRICES_UPDATED}">{e(P["updatedText"])}</time></p>'
     sections = ''.join([
-        page_hero(d, P, crumbs, pp['h1'], fill(pp['lead']), media=render_comparison('hero', lang, d['heroVisualTitle'], hero=True), extra=updated),
+        page_hero(d, P, crumbs, pp['h1'], fill(pp['lead']), media=render_comparison('hero', lang, d['comparisonTitle'], hero=True), extra=updated),
         render_price_table(d, P), render_calculator(d),
         render_faq(d, d['faqTitle'], pp['faqs'] + d['faqs'][1:3]), render_closing(d),
     ])

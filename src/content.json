@@ -30,8 +30,9 @@
       "Presupuesto por escrito antes de viajar",
       "Bogotá, Medellín, Cali, Pereira y Armenia"
     ],
-    "heroVisualTitle": "Forma y proporción",
-    "heroVisualHint": "Desliza para comparar",
+    "heroVisualTitle": "Resultados reales",
+    "heroVisualHint": "6 casos · Antes y después",
+    "comparisonTitle": "Forma y proporción",
     "priceNote": "Precios de referencia en USD, actualizados en noviembre de 2026. Tu precio final se confirma en la valoración.",
     "cityStrip": "Te atendemos en",
     "resultsTitle": "Pequeños cambios.\nUna expresión distinta.",
@@ -295,13 +296,6 @@
       "La Dra. Vanessa Pulgarín con los brazos cruzados en una clínica dental moderna",
       "Retrato de la Dra. Vanessa Pulgarín con los brazos cruzados en una clínica dental"
     ],
-    "reviewsTitle": "Lo que dicen\nnuestros pacientes.",
-    "reviewsLead": "Reseñas reales de pacientes que viajaron desde Puerto Rico y Estados Unidos.",
-    "reviews": [
-      "Aquí pones: reseña real de Google de un paciente de Puerto Rico (texto, nombre o iniciales y ciudad)",
-      "Aquí pones: reseña real de un paciente de Estados Unidos (texto, nombre o iniciales y ciudad)",
-      "Aquí pones: reseña real con la calificación de Google (ej. 4,9 ★ en 120 reseñas) y enlace al perfil"
-    ],
     "faqTitle": "Preguntas que\nnos hacen siempre.",
     "faqs": [
       [
@@ -430,8 +424,9 @@
       "Written quote before you fly",
       "Bogotá, Medellín, Cali, Pereira and Armenia"
     ],
-    "heroVisualTitle": "Shape and proportion",
-    "heroVisualHint": "Slide to compare",
+    "heroVisualTitle": "Real results",
+    "heroVisualHint": "6 cases · Before and after",
+    "comparisonTitle": "Shape and proportion",
     "priceNote": "Reference prices in USD, updated November 2026. Your consultation confirms your final price.",
     "cityStrip": "We see patients in",
     "resultsTitle": "Small changes.\nA different expression.",
@@ -694,13 +689,6 @@
       "Dr. Vanessa Pulgarín standing and leaning on a dental chair",
       "Dr. Vanessa Pulgarín with her arms crossed in a modern dental clinic",
       "Portrait of Dr. Vanessa Pulgarín with her arms crossed in a dental clinic"
-    ],
-    "reviewsTitle": "What our\npatients say.",
-    "reviewsLead": "Real reviews from patients who traveled from Puerto Rico and the U.S.",
-    "reviews": [
-      "Aquí pones: reseña real de Google de un paciente de Puerto Rico (texto, nombre o iniciales y ciudad)",
-      "Aquí pones: reseña real de un paciente de Estados Unidos (texto, nombre o iniciales y ciudad)",
-      "Aquí pones: reseña real con la calificación de Google (ej. 4,9 ★ en 120 reseñas) y enlace al perfil"
     ],
     "faqTitle": "Questions we\nget all the time.",
     "faqs": [

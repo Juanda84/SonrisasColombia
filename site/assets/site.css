@@ -143,6 +143,14 @@ h3 { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; }
 @keyframes lineUp { from { opacity: 1; transform: translateY(105%); } to { opacity: 1; transform: none; } }
 @keyframes frameIn { from { opacity: 0; transform: translateY(30px) scale(.97); clip-path: inset(8% 8% 8% 8% round 22px); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 22px); } }
 
+/* ---------- secuencia de casos del hero */
+.showcase__stage { position: relative; isolation: isolate; aspect-ratio: 861 / 687; overflow: hidden; border-radius: 12px; background: #15100d; }
+.showcase__slide { position: absolute; inset: 0; margin: 0; opacity: 0; transform: scale(1.015); transition: opacity .32s ease, transform .7s var(--ease); pointer-events: none; }
+.showcase__slide.is-active { z-index: 1; opacity: 1; transform: none; }
+.showcase__slide picture, .showcase__slide img { display: block; width: 100%; height: 100%; }
+.showcase__slide img { object-fit: cover; }
+.showcase__count { position: absolute; right: 12px; bottom: 12px; z-index: 2; padding: 5px 10px; border: 1px solid rgba(232, 196, 136, .5); border-radius: 999px; background: rgba(14, 10, 7, .78); color: #fff8ec; font-size: 11px; font-weight: 800; letter-spacing: .08em; backdrop-filter: blur(8px); }
+
 /* ---------- comparador */
 .cmp { --split: 50%; margin: 0; }
 .cmp__stage { position: relative; isolation: isolate; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: #15100d; touch-action: pan-y; }
@@ -330,9 +338,6 @@ details[open] > summary .plus::after { transform: translate(-50%, -50%) rotate(0
 .doc__bio { display: grid; gap: 12px; }
 .team__cta { margin-top: 36px; }
 
-/* opiniones */
-.reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-
 /* preguntas */
 .faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(36px, 6vw, 96px); align-items: start; }
 .faq > div:first-child { position: sticky; top: calc(var(--hdr) + 32px); display: grid; gap: 28px; justify-items: start; }
@@ -444,7 +449,6 @@ details[open] > summary .plus::after { transform: translate(-50%, -50%) rotate(0
   .tabs__tab { flex: 1 0 auto; padding: 0 14px; font-size: 14px; }
   .steps__list { grid-template-columns: 1fr; }
   .route__end { font-size: 16px; }
-  .reviews { grid-template-columns: 1fr; }
   .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .shot:last-child { grid-column: 1 / -1; }
   .shot:last-child figure { grid-template-columns: 1fr 1fr; align-items: center; }

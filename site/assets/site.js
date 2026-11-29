@@ -39,6 +39,43 @@
   /* ---------- intro de la portada */
   requestAnimationFrame(() => document.querySelector('.hero')?.classList.add('is-loaded'));
 
+  /* ---------- secuencia automática de casos en el hero */
+  document.querySelectorAll('[data-showcase]').forEach(showcase => {
+    const slides = [...showcase.querySelectorAll('[data-showcase-slide]')];
+    const currentLabel = showcase.querySelector('[data-showcase-current]');
+    if (reduced || slides.length < 2) return;
+    let current = 0;
+    let shown = 1;
+    let timer;
+    let paused = false;
+
+    const show = index => {
+      slides[current].classList.remove('is-active');
+      slides[current].setAttribute('aria-hidden', 'true');
+      current = index;
+      slides[current].classList.add('is-active');
+      slides[current].removeAttribute('aria-hidden');
+      currentLabel.textContent = String(current + 1);
+    };
+    const schedule = () => {
+      clearTimeout(timer);
+      if (paused || document.hidden) return;
+      const delay = shown < slides.length ? 1000 : 2500;
+      timer = setTimeout(() => {
+        show((current + 1) % slides.length);
+        shown += 1;
+        schedule();
+      }, delay);
+    };
+    const pause = () => { paused = true; clearTimeout(timer); };
+    const resume = () => { paused = false; schedule(); };
+
+    showcase.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') pause(); });
+    showcase.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') resume(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else schedule(); });
+    schedule();
+  });
+
   /* ---------- header */
   const header = document.querySelector('[data-header]');
   const fab = document.querySelector('.fab');

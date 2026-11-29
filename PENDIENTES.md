@@ -31,7 +31,6 @@ Confirma también los días de referencia en Colombia (hoy: resina 3–5 días, 
 ## 3. Textos y datos
 
 - **Direcciones de las 5 sedes** (Bogotá, Medellín, Cali, Pereira y Armenia).
-- **3 reseñas reales** (idealmente de Google): texto, nombre o iniciales y ciudad. Y la calificación promedio con el enlace al perfil.
 - **¿Ofrecen traslado desde el aeropuerto?** Sí o no, y en qué ciudades.
 - **Garantía** de las carillas (años en porcelana y en resina).
 - **Formas de pago** (tarjeta, transferencia, financiación).
@@ -49,5 +48,5 @@ Confirma también los días de referencia en Colombia (hoy: resina 3–5 días, 
 - **Activar la indexación:** `ENABLE_INDEXING=true` en Coolify cuando el contenido esté listo. Hasta entonces Google y las IAs no ven el sitio.
 - **Google Business Profile:** un perfil por sede (Bogotá, Medellín, Cali, Pereira) con dirección, horario, fotos y el enlace a su página (`/carillas-<ciudad>/`).
 - **Google Search Console:** verificar el dominio y enviar `https://sonrisascolombia.com/sitemap.xml`.
-- **Reseñas reales** en Google de pacientes de Puerto Rico y EE. UU.; luego llevarlas al sitio.
+- **Reseñas reales** en Google de pacientes de Puerto Rico y EE. UU. para fortalecer los perfiles de cada sede.
 - **Redes sociales:** cuando existan, agregar sus enlaces en `sameAs` (datos estructurados) para que Google y las IAs conecten la marca.
