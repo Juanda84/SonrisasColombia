@@ -1029,7 +1029,7 @@ llms = f"""# Sonrisas Colombia
 
 ## Páginas / Pages
 
-- [Inicio (español)]({url}/): tratamientos, calculadora de ahorro, ciudades, doctoras y preguntas frecuentes.
+- [Inicio (español)]({url}/): tratamientos, calculadora de ahorro, ciudades, odontólogas y preguntas frecuentes.
 - [Home (English)]({url}/en/)
 - [{fill(Pes['pricePage']['h1']).replace(chr(10), ' ')}]({url}/{Pes['pricePage']['slug']}/)
 - [{fill(Pen['pricePage']['h1']).replace(chr(10), ' ')}]({url}/en/{Pen['pricePage']['slug']}/)

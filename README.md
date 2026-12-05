@@ -34,7 +34,7 @@ Luego abre http://127.0.0.1:8765/ (español) o http://127.0.0.1:8765/en/ (inglé
 5. Qué incluye el plan.
 6. Cómo funciona en 4 pasos, con la ruta de vuelo animada San Juan → ciudad elegida.
 7. Ciudades: Bogotá, Medellín, Cali, Pereira y Armenia. La ciudad elegida se agrega a todos los mensajes de WhatsApp.
-8. Doctoras, preguntas frecuentes y cierre con la guía de "3 fotos".
+8. Odontólogas, preguntas frecuentes y cierre con la guía de "5 fotos".
 
 En móvil aparece una barra fija de WhatsApp. En escritorio, un botón flotante. Con `prefers-reduced-motion` se desactivan las animaciones.
 

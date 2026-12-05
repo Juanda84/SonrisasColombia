@@ -14,7 +14,7 @@
       "Precios",
       "Cómo funciona",
       "Ciudades",
-      "Doctoras",
+      "Odontólogas",
       "Preguntas"
     ],
     "headerCta": "Cotizar por WhatsApp",
@@ -23,7 +23,7 @@
     "placeholderPrefix": "Aquí pones:",
     "heroKicker": "Para pacientes de Puerto Rico y Estados Unidos",
     "heroTitle": "Tu nueva sonrisa,\nhecha en Colombia.",
-    "heroLead": "Carillas en resina desde USD {resin} y en porcelana desde USD {porcelain} por diente. Hasta {saveUs}% menos que en Estados Unidos, con doctoras que te acompañan antes, durante y después del viaje.",
+    "heroLead": "Carillas en resina desde USD {resin} y en porcelana desde USD {porcelain} por diente. Hasta {saveUs}% menos que en Estados Unidos, con odontólogas que te acompañan antes, durante y después del viaje.",
     "heroSecondary": "Calcular cuánto ahorro",
     "heroProof": [
       "Valoración virtual gratis",
@@ -255,7 +255,7 @@
       "cali": "La iglesia La Ermita, de estilo neogótico, en el centro de Cali",
       "armenia": "Palmas de cera entre la neblina del Valle del Cocora, en el Quindío"
     },
-    "teamTitle": "Las doctoras\ndetrás de tu sonrisa.",
+    "teamTitle": "Las odontólogas\ndetrás de tu sonrisa.",
     "teamLead": "Diseño de sonrisa y ortodoncia trabajando juntas, para que tu plan cuide la estética y la mordida.",
     "doctorPrefix": "Dra.",
     "doctors": [
@@ -339,7 +339,7 @@
       ]
     ],
     "closingTitle": "Tu sonrisa empieza\ncon 5 fotos.",
-    "closingLead": "Tómalas con tu celular en 2 minutos y envíalas por WhatsApp. Las doctoras las revisan y te respondemos con el tratamiento sugerido, un estimado y los próximos pasos.",
+    "closingLead": "Tómalas con tu celular en 2 minutos y envíalas por WhatsApp. Nuestras odontólogas las revisan y te respondemos con el tratamiento sugerido, un estimado y los próximos pasos.",
     "photoGuide": [
       {
         "id": "1-frente",
