@@ -1,6 +1,7 @@
 """Comprobaciones de integridad del sitio generado (todas las páginas)."""
 import hashlib
 import json
+import os
 import re
 from html.parser import HTMLParser
 from pathlib import Path
@@ -8,6 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
 ASSET_HASHES = {}
+GTM_ENABLED = os.getenv('ENABLE_GTM', 'true').lower() == 'true'
+GTM_ID = (os.getenv('PUBLIC_GTM_ID', '') or 'GTM-T7NXB3LX').strip()
 
 
 def asset_hash(rel):
@@ -89,6 +92,14 @@ for file in pages:
     assert len(page.meta.get('description', '')) <= 160, f'{route}: descripción muy larga'
     assert page.meta.get('og:image', '').split('?')[0].endswith('og-image.jpg'), route
     assert page.ld and '@graph' in page.ld[0], route + ': faltan datos estructurados'
+    if GTM_ENABLED:
+        assert html.count("googletagmanager.com/gtm.js?id=") == 1, route + ': falta o está duplicado Google Tag Manager'
+        assert html.count(f"googletagmanager.com/ns.html?id={GTM_ID}") == 1, route + ': falta GTM noscript'
+        assert f"'dataLayer','{GTM_ID}'" in html, route + ': contenedor GTM incorrecto'
+        assert html.index('googletagmanager.com/gtm.js?id=') < html.index('<meta charset='), route + ': GTM debe ir al inicio de head'
+        assert html.index('googletagmanager.com/ns.html?id=') < html.index('class="skip"'), route + ': GTM noscript debe ir al inicio de body'
+    else:
+        assert 'googletagmanager.com/' not in html, route + ': GTM debería estar desactivado'
     assert re.search(r'/assets/site\.css\?v=[0-9a-f]{10}', html) and re.search(r'/assets/site\.js\?v=[0-9a-f]{10}', html), route + ': CSS/JS sin versión (caché)'
     for asset, version in re.findall(r'(/assets/[A-Za-z0-9_./-]+\.(?:css|js|webp|avif|jpg|png|svg|woff2))\?v=([0-9a-f]{10})', html):
         assert version == asset_hash(asset), route + ': huella incorrecta para ' + asset

@@ -60,7 +60,11 @@ Valores por defecto en `src/build.py` (se pueden cambiar con variables de entorn
 
 - `PUBLIC_SITE_URL`: `https://sonrisascolombia.com`. Genera canonical, hreflang, Open Graph, sitemap y datos estructurados (`Dentist`).
 - `ENABLE_INDEXING`: `true`. El sitio se genera indexable; usa `false` únicamente en entornos de revisión privados.
-- `PUBLIC_GA4_ID`, `PUBLIC_META_PIXEL_ID`, `PUBLIC_GTM_ID`: reservados. El código todavía no carga medición.
+- `PUBLIC_GTM_ID`: `GTM-T7NXB3LX`. Carga Google Tag Manager en todas las páginas, incluido su respaldo `<noscript>`.
+- `ENABLE_GTM`: `true`. Usa `false` únicamente para desactivar la medición en una copia privada.
+- `PUBLIC_GA4_ID` y `PUBLIC_META_PIXEL_ID`: reservados para futuras integraciones directas; no se cargan por separado.
+
+Los clics que abren WhatsApp envían al `dataLayer` el evento `whatsapp_click`, con el contexto del botón, idioma y ciudad. El contenedor de Tag Manager debe estar publicado y contener una etiqueta de Google Analytics para que las visitas y los eventos lleguen a GA4.
 
 Todo el contenido se muestra siempre, con o sin dominio configurado.
 

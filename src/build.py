@@ -33,6 +33,10 @@ parsed = urlparse(url)
 if parsed.scheme != 'https' or not parsed.netloc or parsed.query or parsed.fragment:
     raise ValueError('PUBLIC_SITE_URL must be a clean absolute HTTPS URL')
 indexable = os.getenv('ENABLE_INDEXING', 'true').lower() == 'true'
+gtm_enabled = os.getenv('ENABLE_GTM', 'true').lower() == 'true'
+gtm_id = (os.getenv('PUBLIC_GTM_ID', '') or 'GTM-T7NXB3LX').strip() if gtm_enabled else ''
+if gtm_id and not re.fullmatch(r'GTM-[A-Z0-9]+', gtm_id):
+    raise ValueError('PUBLIC_GTM_ID must be a valid Google Tag Manager container ID')
 if not re.fullmatch(r'57\d{10}', WHATSAPP):
     raise ValueError('WHATSAPP debe ser 57 seguido de los 10 dígitos del celular')
 whatsapp = WHATSAPP
@@ -858,8 +862,23 @@ def write_page(lang, d, P, path, title, description, sections, graph, alts, *, p
            f'<meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(description)}">'
            f'<meta name="twitter:image" content="{e(url)}/assets/og-image.jpg">' + ld(graph))
     client = {k: fill(d[k]) for k in ('contactMessage', 'contactCity', 'contactTreatment', 'photosMessage')}
+    gtm_head = ''
+    gtm_body = ''
+    if gtm_id:
+        gtm_head = (f'''<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
+new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+}})(window,document,'script','dataLayer','{gtm_id}');</script>
+<!-- End Google Tag Manager -->''')
+        gtm_body = (f'''<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={gtm_id}"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->''')
     values = dict(
         locale=e(d['locale']), title=e(title), description=e(description),
+        gtmHead=gtm_head, gtmBody=gtm_body,
         robots='index,follow,max-image-preview:large' if indexable else 'noindex,nofollow', seo=seo, home=home,
         skip=e(d['skip']), menu=e(d['menu']), close=e(d['close']), nav=nav, navHeader=header_nav,
         otherUrl=other, otherLocale=d['otherLocale'], otherLabel=e(d['otherLabel']),
@@ -910,8 +929,8 @@ def bust_cache(html):
 
 
 config = {'whatsapp': whatsapp, 'siteUrl': url, 'ga4': os.getenv('PUBLIC_GA4_ID', ''),
-          'metaPixel': os.getenv('PUBLIC_META_PIXEL_ID', ''), 'gtm': os.getenv('PUBLIC_GTM_ID', ''),
-          'trackingEnabled': False}
+          'metaPixel': os.getenv('PUBLIC_META_PIXEL_ID', ''), 'gtm': gtm_id,
+          'trackingEnabled': bool(gtm_id)}
 (SITE / 'assets/config.js').write_text(
     'window.SONRISAS = ' + json.dumps(config) + ';\n', encoding='utf-8')
 

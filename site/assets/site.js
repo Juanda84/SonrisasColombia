@@ -26,6 +26,14 @@
   document.addEventListener('click', event => {
     const button = event.target.closest('[data-wa]');
     if (!button) return;
+    window.dataLayer?.push({
+      event: 'whatsapp_click',
+      whatsapp_context: button.hasAttribute('data-wa-quote') ? 'calculator' :
+        button.hasAttribute('data-wa-photos') ? 'photo_guide' :
+          button.dataset.waTreatment ? 'treatment' : 'general',
+      page_language: lang,
+      page_city: state.city || '',
+    });
     const number = /^[1-9]\d{7,14}$/.test(config.whatsapp || '') ? config.whatsapp : '';
     const href = 'https://wa.me/' + number + '?text=' + encodeURIComponent(waMessage(button));
     window.open(href, '_blank', 'noopener,noreferrer');
