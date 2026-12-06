@@ -31,7 +31,6 @@
         event_name: eventName,
         event_id: eventId,
         event_source_url: location.href,
-        referrer_url: document.referrer,
         fbp: cookieValue('_fbp'),
         fbc: cookieValue('_fbc'),
         custom_data: customData,

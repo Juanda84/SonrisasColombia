@@ -119,9 +119,6 @@ class Handler(BaseHTTPRequestHandler):
             "event_source_url": source_url,
             "user_data": user_data,
         }
-        referrer = clean_text(data.get("referrer_url"), 1000)
-        if referrer:
-            event["referrer_url"] = referrer
         if custom_data:
             event["custom_data"] = custom_data
 
