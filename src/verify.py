@@ -104,7 +104,8 @@ for file in pages:
         assert 'googletagmanager.com/' not in html, route + ': GTM debería estar desactivado'
     if META_PIXEL_ENABLED:
         assert html.count('connect.facebook.net/en_US/fbevents.js') == 1, route + ': falta o está duplicado Meta Pixel'
-        assert html.count(f"fbq('init','{META_PIXEL_ID}')") == 1, route + ': Meta Pixel incorrecto'
+        assert html.count(f"fbq('init', '{META_PIXEL_ID}')") == 1, route + ': Meta Pixel incorrecto'
+        assert html.count("fbq('track', 'PageView')") == 1, route + ': falta PageView en el código base de Meta'
         assert html.count(f'facebook.com/tr?id={META_PIXEL_ID}') == 1, route + ': falta Meta Pixel noscript'
     else:
         assert 'fbevents.js' not in html and 'facebook.com/tr?id=' not in html, route + ': Meta Pixel debería estar desactivado'

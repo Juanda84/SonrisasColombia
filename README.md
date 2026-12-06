@@ -70,7 +70,7 @@ Los clics que abren WhatsApp envían al `dataLayer` el evento `whatsapp_click`, 
 
 ### Meta Pixel y Conversions API
 
-El navegador envía `PageView` y `Contact` (clic a WhatsApp) a Meta Pixel. En paralelo, `/api/meta-event` envía los mismos eventos mediante Conversions API con el mismo `event_id`, para que Meta los deduplique. El token nunca se incluye en HTML ni JavaScript.
+El código base oficial de Meta Pixel envía `PageView` directamente en cada página. El evento `Contact` (clic a WhatsApp) se envía desde el navegador y, en paralelo, mediante `/api/meta-event` con el mismo `event_id`, para que Meta lo deduplique. El token nunca se incluye en HTML ni JavaScript.
 
 Configura en Coolify:
 

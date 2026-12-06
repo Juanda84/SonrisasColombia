@@ -38,8 +38,6 @@
       }),
     }).catch(() => {});
   }
-  if (metaReady) sendMetaEvent('PageView', metaEventId('PageView'));
-
   /* ---------- WhatsApp con contexto */
   function waMessage(button) {
     if (button.hasAttribute('data-wa-quote') && state.quote) return state.quote;

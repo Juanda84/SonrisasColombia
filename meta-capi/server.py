@@ -21,7 +21,7 @@ API_VERSION = os.getenv("META_API_VERSION", "v25.0").strip()
 TEST_EVENT_CODE = os.getenv("META_TEST_EVENT_CODE", "").strip()
 SITE_URL = os.getenv("PUBLIC_SITE_URL", "https://sonrisascolombia.com").rstrip("/")
 SITE = urlparse(SITE_URL)
-ALLOWED_EVENTS = {"PageView", "Contact"}
+ALLOWED_EVENTS = {"Contact"}
 MAX_BODY = 8192
 
 if not re.fullmatch(r"\d{8,20}", PIXEL_ID):
