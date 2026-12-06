@@ -11,6 +11,8 @@ SITE = ROOT / 'site'
 ASSET_HASHES = {}
 GTM_ENABLED = os.getenv('ENABLE_GTM', 'true').lower() == 'true'
 GTM_ID = (os.getenv('PUBLIC_GTM_ID', '') or 'GTM-T7NXB3LX').strip()
+META_PIXEL_ENABLED = os.getenv('ENABLE_META_PIXEL', 'true').lower() == 'true'
+META_PIXEL_ID = (os.getenv('PUBLIC_META_PIXEL_ID', '') or '4805018319773492').strip()
 
 
 def asset_hash(rel):
@@ -100,6 +102,12 @@ for file in pages:
         assert html.index('googletagmanager.com/ns.html?id=') < html.index('class="skip"'), route + ': GTM noscript debe ir al inicio de body'
     else:
         assert 'googletagmanager.com/' not in html, route + ': GTM debería estar desactivado'
+    if META_PIXEL_ENABLED:
+        assert html.count('connect.facebook.net/en_US/fbevents.js') == 1, route + ': falta o está duplicado Meta Pixel'
+        assert html.count(f"fbq('init','{META_PIXEL_ID}')") == 1, route + ': Meta Pixel incorrecto'
+        assert html.count(f'facebook.com/tr?id={META_PIXEL_ID}') == 1, route + ': falta Meta Pixel noscript'
+    else:
+        assert 'fbevents.js' not in html and 'facebook.com/tr?id=' not in html, route + ': Meta Pixel debería estar desactivado'
     assert re.search(r'/assets/site\.css\?v=[0-9a-f]{10}', html) and re.search(r'/assets/site\.js\?v=[0-9a-f]{10}', html), route + ': CSS/JS sin versión (caché)'
     for asset, version in re.findall(r'(/assets/[A-Za-z0-9_./-]+\.(?:css|js|webp|avif|jpg|png|svg|woff2))\?v=([0-9a-f]{10})', html):
         assert version == asset_hash(asset), route + ': huella incorrecta para ' + asset
@@ -128,4 +136,5 @@ for font in (SITE / 'assets/fonts').glob('*.woff2'):
 compose = (ROOT / 'docker-compose.yml').read_text()
 assert 'ports:' not in compose
 assert 'expose:' in compose and 'healthcheck:' in compose
+assert 'META_CAPI_TOKEN' in compose and 'meta-capi' in compose
 print(f'{len(pages)} páginas, sitemap, llms.txt, traducciones, fuentes y Compose OK')

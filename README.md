@@ -62,9 +62,22 @@ Valores por defecto en `src/build.py` (se pueden cambiar con variables de entorn
 - `ENABLE_INDEXING`: `true`. El sitio se genera indexable; usa `false` únicamente en entornos de revisión privados.
 - `PUBLIC_GTM_ID`: `GTM-T7NXB3LX`. Carga Google Tag Manager en todas las páginas, incluido su respaldo `<noscript>`.
 - `ENABLE_GTM`: `true`. Usa `false` únicamente para desactivar la medición en una copia privada.
-- `PUBLIC_GA4_ID` y `PUBLIC_META_PIXEL_ID`: reservados para futuras integraciones directas; no se cargan por separado.
+- `PUBLIC_META_PIXEL_ID`: `4805018319773492`. Activa Meta Pixel en el navegador.
+- `ENABLE_META_PIXEL`: `true`. Usa `false` para desactivar Pixel y Conversions API desde el navegador.
+- `PUBLIC_GA4_ID`: reservado para una futura integración directa; GA4 se carga mediante GTM.
 
 Los clics que abren WhatsApp envían al `dataLayer` el evento `whatsapp_click`, con el contexto del botón, idioma y ciudad. El contenedor de Tag Manager debe estar publicado y contener una etiqueta de Google Analytics para que las visitas y los eventos lleguen a GA4.
+
+### Meta Pixel y Conversions API
+
+El navegador envía `PageView` y `Contact` (clic a WhatsApp) a Meta Pixel. En paralelo, `/api/meta-event` envía los mismos eventos mediante Conversions API con el mismo `event_id`, para que Meta los deduplique. El token nunca se incluye en HTML ni JavaScript.
+
+Configura en Coolify:
+
+- `META_CAPI_TOKEN`: token nuevo de Conversions API, marcado como secreto. No uses el token compartido por chat; revócalo primero.
+- `META_PIXEL_ID`: `4805018319773492`.
+- `META_API_VERSION`: `v25.0`.
+- `META_TEST_EVENT_CODE`: opcional durante las pruebas; déjalo vacío en producción.
 
 Todo el contenido se muestra siempre, con o sin dominio configurado.
 

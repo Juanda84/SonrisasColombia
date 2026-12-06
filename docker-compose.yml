@@ -6,10 +6,14 @@ services:
       args:
         PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-}
         PUBLIC_GA4_ID: ${PUBLIC_GA4_ID:-}
-        PUBLIC_META_PIXEL_ID: ${PUBLIC_META_PIXEL_ID:-}
+        PUBLIC_META_PIXEL_ID: ${PUBLIC_META_PIXEL_ID:-4805018319773492}
         PUBLIC_GTM_ID: ${PUBLIC_GTM_ID:-GTM-T7NXB3LX}
         ENABLE_GTM: ${ENABLE_GTM:-true}
+        ENABLE_META_PIXEL: ${ENABLE_META_PIXEL:-true}
         ENABLE_INDEXING: ${ENABLE_INDEXING:-true}
+    depends_on:
+      meta-capi:
+        condition: service_healthy
     expose:
       - "80"
     restart: unless-stopped
@@ -19,3 +23,22 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
+  meta-capi:
+    build:
+      context: .
+      dockerfile: meta-capi/Dockerfile
+    environment:
+      META_CAPI_TOKEN: ${META_CAPI_TOKEN:-}
+      META_PIXEL_ID: ${META_PIXEL_ID:-4805018319773492}
+      META_API_VERSION: ${META_API_VERSION:-v25.0}
+      META_TEST_EVENT_CODE: ${META_TEST_EVENT_CODE:-}
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://sonrisascolombia.com}
+    expose:
+      - "8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

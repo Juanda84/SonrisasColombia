@@ -12,6 +12,34 @@
   const money = new Intl.NumberFormat(lang, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
   const state = { city: document.body.dataset.presetCity || null, quote: null };
 
+  /* ---------- Meta Pixel + Conversions API (event_id compartido para deduplicación) */
+  const metaReady = Boolean(config.metaPixel && typeof window.fbq === 'function');
+  const metaEventId = name => {
+    const random = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    return `sc-${name.toLowerCase()}-${random}`;
+  };
+  const cookieValue = name => document.cookie.split('; ').find(row => row.startsWith(`${name}=`))?.slice(name.length + 1) || '';
+  function sendMetaEvent(eventName, eventId, customData = {}) {
+    if (!metaReady) return;
+    window.fbq('track', eventName, customData, { eventID: eventId });
+    fetch('/api/meta-event', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      keepalive: true,
+      body: JSON.stringify({
+        event_name: eventName,
+        event_id: eventId,
+        event_source_url: location.href,
+        referrer_url: document.referrer,
+        fbp: cookieValue('_fbp'),
+        fbc: cookieValue('_fbc'),
+        custom_data: customData,
+      }),
+    }).catch(() => {});
+  }
+  if (metaReady) sendMetaEvent('PageView', metaEventId('PageView'));
+
   /* ---------- WhatsApp con contexto */
   function waMessage(button) {
     if (button.hasAttribute('data-wa-quote') && state.quote) return state.quote;
@@ -33,6 +61,12 @@
           button.dataset.waTreatment ? 'treatment' : 'general',
       page_language: lang,
       page_city: state.city || '',
+    });
+    sendMetaEvent('Contact', metaEventId('Contact'), {
+      content_name: button.hasAttribute('data-wa-quote') ? 'calculator' :
+        button.hasAttribute('data-wa-photos') ? 'photo_guide' :
+          button.dataset.waTreatment || 'general',
+      content_category: 'whatsapp',
     });
     const number = /^[1-9]\d{7,14}$/.test(config.whatsapp || '') ? config.whatsapp : '';
     const href = 'https://wa.me/' + number + '?text=' + encodeURIComponent(waMessage(button));

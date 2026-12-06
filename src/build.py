@@ -37,6 +37,10 @@ gtm_enabled = os.getenv('ENABLE_GTM', 'true').lower() == 'true'
 gtm_id = (os.getenv('PUBLIC_GTM_ID', '') or 'GTM-T7NXB3LX').strip() if gtm_enabled else ''
 if gtm_id and not re.fullmatch(r'GTM-[A-Z0-9]+', gtm_id):
     raise ValueError('PUBLIC_GTM_ID must be a valid Google Tag Manager container ID')
+meta_pixel_enabled = os.getenv('ENABLE_META_PIXEL', 'true').lower() == 'true'
+meta_pixel_id = (os.getenv('PUBLIC_META_PIXEL_ID', '') or '4805018319773492').strip() if meta_pixel_enabled else ''
+if meta_pixel_id and not re.fullmatch(r'\d{8,20}', meta_pixel_id):
+    raise ValueError('PUBLIC_META_PIXEL_ID must be a numeric Meta Pixel ID')
 if not re.fullmatch(r'57\d{10}', WHATSAPP):
     raise ValueError('WHATSAPP debe ser 57 seguido de los 10 dígitos del celular')
 whatsapp = WHATSAPP
@@ -876,9 +880,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={gtm_id}"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->''')
+    meta_head = ''
+    meta_body = ''
+    if meta_pixel_id:
+        meta_head = (f'''<!-- Meta Pixel Code -->
+<script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','{meta_pixel_id}');</script>
+<!-- End Meta Pixel Code -->''')
+        meta_body = (f'''<!-- Meta Pixel (noscript) -->
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id={meta_pixel_id}&amp;ev=PageView&amp;noscript=1"></noscript>
+<!-- End Meta Pixel (noscript) -->''')
     values = dict(
         locale=e(d['locale']), title=e(title), description=e(description),
-        gtmHead=gtm_head, gtmBody=gtm_body,
+        gtmHead=gtm_head, gtmBody=gtm_body, metaHead=meta_head, metaBody=meta_body,
         robots='index,follow,max-image-preview:large' if indexable else 'noindex,nofollow', seo=seo, home=home,
         skip=e(d['skip']), menu=e(d['menu']), close=e(d['close']), nav=nav, navHeader=header_nav,
         otherUrl=other, otherLocale=d['otherLocale'], otherLabel=e(d['otherLabel']),
@@ -929,8 +948,8 @@ def bust_cache(html):
 
 
 config = {'whatsapp': whatsapp, 'siteUrl': url, 'ga4': os.getenv('PUBLIC_GA4_ID', ''),
-          'metaPixel': os.getenv('PUBLIC_META_PIXEL_ID', ''), 'gtm': gtm_id,
-          'trackingEnabled': bool(gtm_id)}
+          'metaPixel': meta_pixel_id, 'gtm': gtm_id,
+          'trackingEnabled': bool(gtm_id or meta_pixel_id)}
 (SITE / 'assets/config.js').write_text(
     'window.SONRISAS = ' + json.dumps(config) + ';\n', encoding='utf-8')
 
