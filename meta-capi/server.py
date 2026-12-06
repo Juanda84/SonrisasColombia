@@ -139,8 +139,23 @@ class Handler(BaseHTTPRequestHandler):
                 response.read(4096)
             self.reply(202, {"ok": True})
         except HTTPError as error:
-            error.read(4096)
-            self.reply(502, {"ok": False, "error": "meta_rejected_event", "status": error.code})
+            raw_error = error.read(4096)
+            safe_error = {
+                "ok": False,
+                "error": "meta_rejected_event",
+                "status": error.code,
+            }
+            try:
+                meta_error = json.loads(raw_error).get("error", {})
+                if isinstance(meta_error.get("code"), int):
+                    safe_error["meta_code"] = meta_error["code"]
+                if isinstance(meta_error.get("error_subcode"), int):
+                    safe_error["meta_subcode"] = meta_error["error_subcode"]
+                if isinstance(meta_error.get("type"), str):
+                    safe_error["meta_type"] = clean_text(meta_error["type"], 80)
+            except (UnicodeDecodeError, json.JSONDecodeError, AttributeError):
+                pass
+            self.reply(502, safe_error)
         except (URLError, TimeoutError):
             self.reply(502, {"ok": False, "error": "meta_unavailable"})
 
